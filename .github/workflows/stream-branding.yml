@@ -1,0 +1,116 @@
+name: STREAM branding migration
+on:
+  push:
+    branches: [maintenance/stream-branding-v1]
+    paths: ['.github/workflows/stream-branding.yml']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Migrate tracked sources and verify references
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=fc1c246099de4dda685e6482a2bee18ca38c3b29
+          git init work
+          cd work
+          git remote add origin https://github.com/hp8crn9vmd-code/-Stream-.git
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
+          git checkout --detach "$base"
+          python3 - <<'PY'
+          import subprocess, re, pathlib, collections, ast, xml.etree.ElementTree as ET
+          files = [pathlib.Path(p.decode()) for p in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if p]
+          old = re.compile(r'headswap', re.I)
+          new_package = 'com.hp8crn9vmd.stream'
+          old_package = 'com.yegorkapomidorka.headswap'
+          repo = 'hp8crn9vmd-code/-Stream-'
+          provenance = re.compile(r'https?://[^\s<>"\x27)\]]*headswap[^\s<>"\x27)\]]*|(?:YegorkaPomidorka/headswap|SadykovIV/headswap_desk)', re.I)
+          copyright_line = re.compile(r'copyright|©|SPDX|حقوق النشر', re.I)
+          def case(m):
+              s=m.group()
+              return 'STREAM' if s.isupper() else 'stream' if s[0].islower() else 'Stream'
+          def rename(s):
+              return old.sub(case,s.replace(old_package,new_package).replace('com/yegorkapomidorka/headswap','com/hp8crn9vmd/stream'))
+          dest = {p:pathlib.Path(rename(p.as_posix())) for p in files}
+          assert len(set(dest.values())) == len(files), 'rename collision'
+          assert len({str(p).casefold() for p in dest.values()}) == len(files), 'case-insensitive path collision'
+          changed=0
+          binary=set()
+          exceptions=collections.Counter()
+          for p in files:
+              data=p.read_bytes()
+              if b'\0' in data:
+                  binary.add(dest[p]); continue
+              try: s=data.decode('utf-8')
+              except UnicodeDecodeError:
+                  binary.add(dest[p]); continue
+              if p.name in ('UpdateLogic.kt','UpdateLogicTest.kt'):
+                  s=s.replace('YegorkaPomidorka/headswap',repo)
+              out=[]
+              for line in s.splitlines(keepends=True):
+                  if copyright_line.search(line) and old.search(line):
+                      out.append(line); continue
+                  parts=[]; pos=0
+                  for m in provenance.finditer(line):
+                      parts.append(rename(line[pos:m.start()]))
+                      parts.append(m.group()); pos=m.end()
+                  parts.append(rename(line[pos:]))
+                  out.append(''.join(parts))
+              t=''.join(out)
+              if p.suffix=='.xml' and p.name.startswith('strings'):
+                  t=re.sub(r'(?<=>)([^<>]*)(?=<)',lambda m:re.sub(r'\bStream\b','STREAM',m.group()),t)
+              if str(p)=='README.md':
+                  t=t.replace('[Stream](https://github.com/YegorkaPomidorka/headswap)','[HeadSwap](https://github.com/YegorkaPomidorka/headswap)')
+                  t=t.replace('These are engineering references, not a claim that their code has been imported. Any reuse must respect applicable licenses and attribution.','STREAM incorporates the original HeadSwap source snapshot at commit 248db6baedcf70531115d5008d04598f4f74d402, with subsequent branding changes. HeadSwap is by Yegor (YegorkaPomidorka), copyright and source notices remain applicable. See [LICENSE](LICENSE) (GNU GPL v3.0) and original file-level notices. DRIVELINK remains an engineering reference.')
+              if p.suffix=='.py':
+                  try: ast.parse(data.decode('utf-8'))
+                  except SyntaxError: pass
+                  else: ast.parse(t,filename=str(dest[p]))
+              if p.suffix=='.xml':
+                  try: ET.fromstring(data)
+                  except ET.ParseError: pass
+                  else: ET.fromstring(t)
+              if t.encode('utf-8')!=data:
+                  p.write_bytes(t.encode('utf-8')); changed+=1
+          moved=0
+          for p,q in dest.items():
+              if p!=q:
+                  q.parent.mkdir(parents=True,exist_ok=True)
+                  assert not q.exists(), f'collision: {q}'
+                  p.rename(q); moved+=1
+          leftovers=[]
+          for p in dest.values():
+              assert p.exists(), f'missing {p}'
+              assert not old.search(p.as_posix()), f'old path {p}'
+              if p in binary: continue
+              s=p.read_text(encoding='utf-8')
+              for n,line in enumerate(s.splitlines(),1):
+                  if not old.search(line): continue
+                  if p.name=='README.md' and ('original HeadSwap source snapshot' in line or '[HeadSwap]' in line):
+                      exceptions['README attribution']+=1; continue
+                  if copyright_line.search(line):
+                      exceptions['copyright']+=1; continue
+                  remainder=provenance.sub('',line)
+                  if old.search(remainder): leftovers.append((str(p),n))
+                  else: exceptions['external source reference']+=1
+          assert not leftovers, f'Unclassified old branding: {leftovers[:40]}'
+          assert 'applicationId = "com.hp8crn9vmd.stream"' in pathlib.Path('android/app/build.gradle.kts').read_text()
+          assert 'const val REPO = "hp8crn9vmd-code/-Stream-"' in pathlib.Path('android/app/src/main/java/com/hp8crn9vmd/stream/update/UpdateLogic.kt').read_text()
+          assert 'name="app_name" translatable="false">STREAM<' in pathlib.Path('android/app/src/main/res/values/strings.xml').read_text()
+          print(f'Tracked files: {len(files)}; text files edited: {changed}; paths renamed: {moved}; binary files not text-edited: {len(binary)}')
+          print('Preserved attribution / external references:',dict(exceptions))
+          PY
+          git add -A
+          test "$(git ls-files | wc -l)" -eq 767
+          git diff --cached --stat | tail -n 1
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'refactor: rename project branding and Android identifiers to STREAM'
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/main
+          echo "STREAM branding commit: $(git rev-parse HEAD)"
