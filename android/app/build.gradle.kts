@@ -60,7 +60,7 @@ android {
     }
 
     sourceSets {
-        // debug-транспорт для эмулятора ГУ (DebugTransport); манифест свой: exported BridgeService как в debug и без <permission> TEMPLATE_RENDERER
+        // debug-транспорт для эмулятора ГУ (DebugTransport); манифест свой: exported BridgeService как в debug
         getByName("smoke") {
             kotlin.srcDir("src/debug/java")
         }

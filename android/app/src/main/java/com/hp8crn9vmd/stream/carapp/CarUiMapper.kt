@@ -3,6 +3,7 @@ package com.hp8crn9vmd.stream.carapp
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
 import android.text.Spanned
 import androidx.car.app.OnDoneCallback
 import androidx.car.app.model.Action
@@ -234,7 +235,7 @@ internal class CarUiMapper(private val app: Context, private val units: CarUnits
         if (inner == null) return if (ic.type != CarIcon.TYPE_CUSTOM) CarImage("std:${ic.type}", ic.type, tintC) { null } else null
         val key = when (inner.type) {
             IconCompat.TYPE_BITMAP, IconCompat.TYPE_ADAPTIVE_BITMAP ->
-                runCatching { inner.bitmap?.let { "bmp:${it.width}x${it.height}:${pixelsHash(it)}" } }.getOrNull()
+                runCatching { render(inner)?.let { "bmp:${it.width}x${it.height}:${pixelsHash(it)}" } }.getOrNull()
             IconCompat.TYPE_RESOURCE -> runCatching { "res:${inner.resPackage}:${inner.resId}" }.getOrNull()
             else -> null
         } ?: "obj:${System.identityHashCode(inner)}"
@@ -249,8 +250,8 @@ internal class CarUiMapper(private val app: Context, private val units: CarUnits
 
     private fun render(inner: IconCompat): Bitmap? = runCatching {
         // картинку приложения - как есть: через Drawable она пересэмплируется по плотности и мылится
-        if (inner.type == IconCompat.TYPE_BITMAP) inner.bitmap?.let { return it }
         val d = inner.loadDrawable(app) ?: return null
+        if (inner.type == IconCompat.TYPE_BITMAP && d is BitmapDrawable) return d.bitmap
         val w = d.intrinsicWidth.takeIf { it > 0 } ?: 96
         val h = d.intrinsicHeight.takeIf { it > 0 } ?: 96
         Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { d.setBounds(0, 0, w, h); d.draw(Canvas(it)) }

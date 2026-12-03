@@ -15,6 +15,7 @@ import android.os.Process
 import android.view.Display
 import android.view.Surface
 import androidx.annotation.Keep
+import androidx.annotation.RequiresApi
 import java.io.File
 import java.nio.ByteBuffer
 import java.util.Base64
@@ -28,6 +29,7 @@ import kotlin.system.exitProcess
  * Скрытые API здесь доступны: app_process не из zygote, ограничения не включены.
  */
 @Keep
+@RequiresApi(34)
 class VdmHostMain private constructor(private val args: VdmHostPolicy.Args) {
     private val user = Process.myUid() / 100000
     private val notes = ArrayList<String>()
@@ -316,6 +318,9 @@ class VdmHostMain private constructor(private val args: VdmHostPolicy.Args) {
         private const val MAC = "02:48:53:57:41:50"
 
         @Keep @JvmStatic fun main(argv: Array<String>) {
+            if (Build.VERSION.SDK_INT < VdmHostPolicy.OPT_IN_SDK) {
+                println("VDMHOST unsupported Android version"); exitProcess(1)
+            }
             try { VdmHostMain(VdmHostPolicy.Args.parse(argv)).run() }
             catch (e: Throwable) { println("VDMHOST ошибка:${e.javaClass.simpleName}: ${e.message}"); exitProcess(1) }
         }

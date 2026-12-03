@@ -9,6 +9,7 @@ import android.os.Process
 import android.util.SparseArray
 import android.view.InputDevice
 import androidx.annotation.Keep
+import androidx.annotation.RequiresApi
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -23,6 +24,7 @@ import kotlin.system.exitProcess
  * Конструктор принимает bus числом - ставим BUS_VIRTUAL, устройство внутреннее и телефон не будит.
  */
 @Keep
+@RequiresApi(31)
 class UinputHostMain private constructor(private val args: VdmHostPolicy.Args) {
     private val user = Process.myUid() / 100000
     private val notes = ArrayList<String>()
@@ -273,6 +275,9 @@ class UinputHostMain private constructor(private val args: VdmHostPolicy.Args) {
         const val ABS_MT_TRACKING_ID = 0x39
 
         @Keep @JvmStatic fun main(argv: Array<String>) {
+            if (!VdmHostPolicy.uinputSdk(Build.VERSION.SDK_INT)) {
+                println("UINPUTHOST unsupported Android version"); exitProcess(1)
+            }
             if (argv.firstOrNull() == "--selftest") return selftest(argv.getOrNull(1)?.toIntOrNull() ?: 0)
             try { UinputHostMain(VdmHostPolicy.Args.parse(argv)).run() }
             catch (e: Throwable) { println("UINPUTHOST ошибка:${e.javaClass.simpleName}: ${e.message}"); exitProcess(1) }
