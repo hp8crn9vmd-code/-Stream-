@@ -102,4 +102,6 @@
     <plurals name="dev_deleted_old_files">
         <item quantity="other">已删除 %d 个旧文件</item>
     </plurals>
+    <string name="dev_vdm_host_title">Android 16 上的 VirtualDevice 主机</string>
+    <string name="dev_vdm_host_sub">如果车机屏幕随手机屏幕一起变黑或冻结。三星设备需要 USB 调试。切换后请重新激活桌面。</string>
 </resources>
