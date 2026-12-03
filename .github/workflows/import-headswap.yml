@@ -1,0 +1,39 @@
+name: Import pinned HeadSwap source
+on:
+  push:
+    branches: [import/headswap-original-248db6b]
+    paths: ['.github/workflows/import-headswap.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Copy and verify source tree without executing imported code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=248db6baedcf70531115d5008d04598f4f74d402
+          original=03e034e86bd379e038fd2ee28450fee56f208a28
+          git init work
+          cd work
+          git remote add origin https://github.com/hp8crn9vmd-code/-Stream-.git
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$original"
+          git checkout --detach "$original"
+          git fetch --no-tags --depth=1 https://github.com/YegorkaPomidorka/headswap.git "$upstream"
+          test "$(git rev-parse FETCH_HEAD)" = "$upstream"
+          git read-tree "$upstream"
+          git restore --source="$original" --staged -- README.md
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:README.md")" = "$(git rev-parse "$original:README.md")"
+          test "$(git diff-tree --no-commit-id --name-only -r "$upstream" "$tree")" = "README.md"
+          test "$(git ls-tree -r --name-only "$tree" | wc -l)" -eq 767
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(printf 'Import original HeadSwap source snapshot, preserve STREAM README\n\nUpstream: https://github.com/YegorkaPomidorka/headswap\nSource commit: %s\n' "$upstream" | git commit-tree "$tree" -p "$original")
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin "$commit:refs/heads/main"
+          echo "Verified 766 upstream files and preserved STREAM README: $commit"
