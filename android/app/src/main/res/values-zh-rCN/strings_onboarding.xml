@@ -27,17 +27,17 @@
         <item>点按右上角的 ⋮</item>
         <item>选择“启动车机服务”</item>
     </string-array>
-    <string name="step_autostart_hint">只需开启一次：车机服务会在后台持续运行，Headswap 不会将其关闭。如果 Android 自行将其关闭，请在 Android Auto 设置中重新开启。现在已不再通过无障碍功能自动启动，因此车机服务需要手动启动。</string>
+    <string name="step_autostart_hint">只需开启一次：车机服务会在后台持续运行，STREAM 不会将其关闭。如果 Android 自行将其关闭，请在 Android Auto 设置中重新开启。现在已不再通过无障碍功能自动启动，因此车机服务需要手动启动。</string>
     <string name="step_autostart_primary">打开 Android Auto</string>
     <string name="step_autostart_short">车机服务</string>
 
     <string name="step_notif_title">开启通知</string>
     <string-array name="step_notif_list">
         <item>点按屏幕底部的“允许”</item>
-        <item>在 Android 弹出的“允许 Headswap 向您发送通知吗？”窗口中点按“允许”</item>
+        <item>在 Android 弹出的“允许 STREAM 向您发送通知吗？”窗口中点按“允许”</item>
     </string-array>
-    <string name="step_notif_hint">通知栏会显示连接情况，熄屏时 Android 也不会清理 Headswap。</string>
-    <string name="step_notif_hint_launcher">Headswap 的激活码直接在通知中输入。通知栏还会显示与车机的连接情况。</string>
+    <string name="step_notif_hint">通知栏会显示连接情况，熄屏时 Android 也不会清理 STREAM。</string>
+    <string name="step_notif_hint_launcher">STREAM 的激活码直接在通知中输入。通知栏还会显示与车机的连接情况。</string>
     <string name="step_notif_short">通知</string>
 
     <!-- 第 3-4 项（自启动）仅在小米手机上显示 -->
@@ -46,7 +46,7 @@
         <item>点按“解除电池限制”</item>
         <item>选择“无限制”</item>
         <item>返回并点按“自启动”</item>
-        <item>找到 Headswap 并打开开关</item>
+        <item>找到 STREAM 并打开开关</item>
     </string-array>
     <string name="step_background_primary">解除电池限制</string>
     <string name="step_background_extra">自启动</string>
@@ -116,9 +116,9 @@
     <string name="step_mode_title">选择模式</string>
     <string name="step_mode_subtitle">选择在车机上显示的内容。您随时可以在“设置”中更改。</string>
     <string name="step_mode_aa_body">标准 AA：使用 Android Auto 的地图、音乐和通话，通过其车机服务运行。</string>
-    <string name="step_mode_own_body">车机显示 Headswap 桌面，或手机上的车机桌面应用。</string>
+    <string name="step_mode_own_body">车机显示 STREAM 桌面，或手机上的车机桌面应用。</string>
     <string name="step_mode_warn_title">注意</string>
-    <string name="step_mode_warn_body">此模式需要开启 Android 开发者模式，并通过“无线调试”激活 Headswap。</string>
+    <string name="step_mode_warn_body">此模式需要开启 Android 开发者模式，并通过“无线调试”激活 STREAM。</string>
     <string name="step_mode_warn_risk">这些设置存在风险，开启后请自行承担后果。</string>
     <string name="step_mode_primary">下一步</string>
     <string name="step_mode_short">模式</string>
@@ -137,8 +137,8 @@
     <string-array name="step_activate_list">
         <item>点按“激活”，将打开“开发者选项”（小米手机：更多设置 → 开发者选项）</item>
         <item>打开“无线调试”，然后点按“使用配对码配对设备”</item>
-        <item>在 Headswap 的通知中输入显示的配对码</item>
+        <item>在 STREAM 的通知中输入显示的配对码</item>
     </string-array>
-    <string name="step_activate_hint">手机重启后激活会失效。Headswap 会提示您重新激活，只需半分钟。</string>
-    <string name="step_activate_short">Headswap 激活</string>
+    <string name="step_activate_hint">手机重启后激活会失效。STREAM 会提示您重新激活，只需半分钟。</string>
+    <string name="step_activate_short">STREAM 激活</string>
 </resources>

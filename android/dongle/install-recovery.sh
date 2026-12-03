@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# Свисток Headswap: кладётся в /system/etc/install-recovery.sh (init запускает его root-ом при загрузке,
+# Свисток Stream: кладётся в /system/etc/install-recovery.sh (init запускает его root-ом при загрузке,
 # сервис flash_recovery). Даёт приложению прямой доступ к USB-аксессуару и включает режим аксессуара:
 # стик видится хосту как 18D1:2D01, ГУ не нужно рукопожатие AOA.
 chmod 666 /dev/usb_accessory

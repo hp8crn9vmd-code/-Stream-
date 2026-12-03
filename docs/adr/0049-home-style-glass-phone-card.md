@@ -2,7 +2,7 @@
 
 - Статус: принято
 - Дата: 2026-11-20
-- Источники: жалоба «скачет изображение во время звонка» (19.11), стенд 1280×720, макет Claude Design «Headswap — звонилка»; `PhoneCard.kt`, `HomeScreen.kt`, `NotificationsUi.kt`, `LauncherRoot.kt`
+- Источники: жалоба «скачет изображение во время звонка» (19.11), стенд 1280×720, макет Claude Design «Stream — звонилка»; `PhoneCard.kt`, `HomeScreen.kt`, `NotificationsUi.kt`, `LauncherRoot.kt`
 
 ## Контекст
 

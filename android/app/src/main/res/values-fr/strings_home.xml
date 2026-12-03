@@ -24,8 +24,8 @@
     <string name="home_sub_parked">Le serveur de l\'autoradio est resté actif en arrière-plan. Au prochain trajet, branchez simplement le câble.</string>
     <string name="home_sub_server_down">Android a fermé le serveur de l\'autoradio. Réactivez-le : Android Auto → ⋮ → « Démarrer le serveur de l\'unité principale ».</string>
     <string name="home_sub_ready">Connectez le téléphone à l\'autoradio avec un câble USB.</string>
-    <string name="home_sub_unknown">Headswap n\'a pas pu vérifier le serveur. Dans Android Auto → ⋮ : si vous voyez « Arrêter le serveur de l\'unité principale », il est actif ; si vous voyez « Démarrer le serveur de l\'unité principale », activez-le.</string>
-    <string name="home_sub_checking">Quelques secondes : Headswap se connecte brièvement à Android Auto.</string>
+    <string name="home_sub_unknown">STREAM n\'a pas pu vérifier le serveur. Dans Android Auto → ⋮ : si vous voyez « Arrêter le serveur de l\'unité principale », il est actif ; si vous voyez « Démarrer le serveur de l\'unité principale », activez-le.</string>
+    <string name="home_sub_checking">Quelques secondes : STREAM se connecte brièvement à Android Auto.</string>
     <string name="home_sub_parked_unknown">Au prochain trajet : branchez le câble. Si Android Auto n\'apparaît pas, vérifiez le serveur de l\'autoradio : Android Auto → ⋮.</string>
 
     <!-- Home screen: how to start the head unit server (bold = what to tap) -->
@@ -84,12 +84,12 @@
     <string name="mock_menu_help">Aide et commentaires</string>
     <string name="mock_menu_start">Démarrer le serveur de l\'unité principale</string>
     <string name="mock_menu_exit">Quitter le mode développeur</string>
-    <string name="mock_notif_now">Headswap · maintenant</string>
+    <string name="mock_notif_now">STREAM · maintenant</string>
     <string name="mock_bg_activity">Économie de batterie</string>
     <string name="mock_bg_no_limits">Aucune restriction</string>
     <string name="mock_bg_no_limits_sub">L\'économie de batterie ne limitera pas l\'activité de l\'application en arrière-plan</string>
     <string name="mock_bg_autostart">Démarrage automatique</string>
-    <string name="mock_mic_question">Autoriser Headswap à enregistrer l\'audio ?</string>
+    <string name="mock_mic_question">Autoriser STREAM à enregistrer l\'audio ?</string>
     <string name="mock_mic_while_using">Seulement pendant l\'utilisation de l\'appli</string>
     <string name="mock_mic_once">Uniquement cette fois-ci</string>
     <string name="mock_mic_deny">Ne pas autoriser</string>
@@ -97,7 +97,7 @@
     <string name="mock_bt_connected">Connecté</string>
     <string name="mock_loc_use">Utiliser la position</string>
     <string name="mock_loc_use_sub">Les applications disposant de cette autorisation peuvent accéder à votre position.</string>
-    <string name="mock_usb_question">Ouvrir Headswap pour gérer l\'accessoire USB ?</string>
+    <string name="mock_usb_question">Ouvrir STREAM pour gérer l\'accessoire USB ?</string>
     <string name="mock_usb_default">Utiliser par défaut pour cet accessoire USB</string>
     <string name="mock_dev_title">Options pour les développeurs</string>
     <string name="mock_dev_wifi">Débogage sans fil</string>

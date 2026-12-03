@@ -2,7 +2,7 @@
 
 - Статус: принято
 - Дата: 2026-11-18
-- Источники: лог `logs/headswap-20261118-192918` (VW ID.Unyx, Samsung SM-S918B, Android 17),
+- Источники: лог `logs/stream-20261118-192918` (VW ID.Unyx, Samsung SM-S918B, Android 17),
   `link/car/CarNetwork.kt`, `CarNetPolicy.sameCarLan`, ревью PR 250
 
 ## Контекст

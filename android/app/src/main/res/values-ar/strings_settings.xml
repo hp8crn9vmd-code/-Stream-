@@ -13,11 +13,11 @@
     <string name="theme_dark">داكنة</string>
 
     <string name="set_sound">الصوت</string>
-    <string name="set_usb_audio_title">الصوت عبر Headswap</string>
+    <string name="set_usb_audio_title">الصوت عبر STREAM</string>
     <string name="set_usb_audio_sub">إلى مكبرات السيارة عبر الكابل أو Wi-Fi. عند الإيقاف: عبر Bluetooth</string>
     <string name="set_usb_audio_desktop">للحصول على صوت سطح المكتب، فعّل الوصول مرة أخرى. حتى ذلك الحين يُشغَّل الصوت عبر Bluetooth</string>
     <string name="set_calls_title">إبلاغ شاشة السيارة بالمكالمات</string>
-    <string name="set_calls_sub">يتطلب إذن «الهاتف»: يعلم Headswap بالمكالمة الواردة ويبلغ بها السيارة، ويُكتم صوت الموسيقى أثناء المكالمة</string>
+    <string name="set_calls_sub">يتطلب إذن «الهاتف»: يعلم STREAM بالمكالمة الواردة ويبلغ بها السيارة، ويُكتم صوت الموسيقى أثناء المكالمة</string>
 
     <string name="eq_title">المعادل الصوتي</string>
     <string name="eq_presets">الإعداد المسبق</string>
@@ -34,8 +34,8 @@
     <string name="eq_hz">%1$s هرتز</string>
     <string name="eq_khz">%1$s كيلوهرتز</string>
     <string name="eq_note">للموسيقى فقط: لا تتم معالجة تنبيهات الملاحة والصوت. يعمل عبر الكابل وWi-Fi ويُطبَّق فورًا.</string>
-    <string name="eq_usb_only">يعمل فقط مع الصوت عبر Headswap؛ الصوت الآن عبر Bluetooth</string>
-    <string name="eq_sum_usb_only">يعمل فقط مع الصوت عبر Headswap</string>
+    <string name="eq_usb_only">يعمل فقط مع الصوت عبر STREAM؛ الصوت الآن عبر Bluetooth</string>
+    <string name="eq_sum_usb_only">يعمل فقط مع الصوت عبر STREAM</string>
     <string name="eq_sum">المعادل: %1$s</string>
 
     <string name="set_video">الفيديو</string>
@@ -105,7 +105,7 @@
     <string name="set_sec_sound">الصوت والميكروفون</string>
     <string name="apps_warn_banner">تنبيه! شاهد الفيديو فقط أثناء التوقف.</string>
     <string name="apps_warn_title">الفيديو والقيادة</string>
-    <string name="apps_warn_text">لا يحظر Headswap الفيديو أثناء حركة السيارة. السائق مسؤول عن السلامة: لا تشاهد الفيديو أثناء القيادة، واستخدمه عند التوقف فقط.</string>
+    <string name="apps_warn_text">لا يحظر STREAM الفيديو أثناء حركة السيارة. السائق مسؤول عن السلامة: لا تشاهد الفيديو أثناء القيادة، واستخدمه عند التوقف فقط.</string>
     <string name="apps_warn_ok">حسنًا</string>
     <string name="apps_download">تنزيل</string>
     <string name="apps_open">فتح</string>
@@ -124,7 +124,7 @@
     <string name="set_help">المساعدة</string>
     <string name="set_sum_appearance">اللغة: %1$s · السمة: %2$s</string>
     <string name="set_sum_mic">الميكروفون: %1$s</string>
-    <string name="set_footer">Headswap %1$s</string>
+    <string name="set_footer">STREAM %1$s</string>
 
     <!-- Video modes (VideoMode) -->
     <string name="video_r800_title">⁦800×480⁩</string>
@@ -265,15 +265,15 @@
     <string name="car_value_keep">دون تغيير</string>
     <string name="car_apply">تطبيق</string>
 
-    <!-- Bridge mode: Android Auto / Headswap Desktop (SettingsSection.MODE) -->
+    <!-- Bridge mode: Android Auto / Stream Desktop (SettingsSection.MODE) -->
     <string name="bm_title">الوضع</string>
     <string name="bm_aa_note">تعرض شاشة السيارة Android Auto من هاتفك.</string>
     <string name="bm_own_launcher">مشغّل خاص</string>
     <string name="bm_launcher_title">اختر المشغّل</string>
-    <string name="bm_hide_recents_title">إخفاء Headswap من التطبيقات الأخيرة</string>
-    <string name="bm_hide_recents_sub">لا توجد بطاقة لسحبها عن طريق الخطأ. افتح Headswap من أيقونته</string>
+    <string name="bm_hide_recents_title">إخفاء STREAM من التطبيقات الأخيرة</string>
+    <string name="bm_hide_recents_sub">لا توجد بطاقة لسحبها عن طريق الخطأ. افتح STREAM من أيقونته</string>
     <string name="bm_auto_react_title">استعادة التفعيل</string>
-    <string name="bm_auto_react_sub">إذا فُقد التفعيل، يُفعَّل Headswap تلقائيًا عند فتحه، دون Wi-Fi حتى إعادة التشغيل. يتطلب تصحيح USB</string>
+    <string name="bm_auto_react_sub">إذا فُقد التفعيل، يُفعَّل STREAM تلقائيًا عند فتحه، دون Wi-Fi حتى إعادة التشغيل. يتطلب تصحيح USB</string>
     <string name="bm_need_13">يتطلب Android 13+</string>
     <string name="bm_sum_state">%1$s · %2$s</string>
     <string name="bm_act_on">مفعّل</string>

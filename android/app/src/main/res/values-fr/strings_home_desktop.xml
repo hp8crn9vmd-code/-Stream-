@@ -12,7 +12,7 @@
     <string name="home_desk_st_needed_again">à refaire</string>
     <string name="home_desk_st_error">erreur</string>
 
-    <string name="home_desk_title_activate">Activer Headswap</string>
+    <string name="home_desk_title_activate">Activer STREAM</string>
     <string name="home_desk_title_error">L\'écran d\'accueil n\'a pas démarré</string>
 
     <string name="home_desk_sub_activate">Une activation unique via « Débogage sans fil » est nécessaire.</string>

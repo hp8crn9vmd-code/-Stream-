@@ -2,7 +2,7 @@
 """ПК в роли USB-хоста ГУ для стенда свистка.
 
 Цепочка: carlife_hu.py (ГУ, TCP :7240) <-> aoa_host.py (USB-хост) <-> стик (AOA, приложение dongle)
-<-> Wi-Fi <-> Headswap на телефоне (режим «Свисток», :7250).
+<-> Wi-Fi <-> Stream на телефоне (режим «Свисток», :7250).
 
 Скрипт делает с устройством то же, что ГУ CarLife: AOA-рукопожатие со строками Baidu/CarLife, ждёт
 переподключения в режиме аксессуара (18D1:2D00/2D01), подключается к carlife_hu.py как «телефон»
@@ -32,7 +32,7 @@ except ImportError:  # Linux/macOS: системный libusb
 GOOGLE_VID = 0x18D1
 AOA_PIDS = (0x2D00, 0x2D01)
 REQ_GET_PROTOCOL, REQ_SEND_STRING, REQ_START = 51, 52, 53
-STRINGS = ("Baidu", "CarLife", "Headswap bench HU", "1.0.0", "https://yegorkapomidorka.com/headswap", "0000000012345678")
+STRINGS = ("Baidu", "CarLife", "Stream bench HU", "1.0.0", "https://yegorkapomidorka.com/headswap", "0000000012345678")
 CHUNK = 16384
 
 

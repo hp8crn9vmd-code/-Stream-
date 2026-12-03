@@ -1,4 +1,4 @@
-"""Baidu CarLife head unit emulator (Honda CR-V 2026, China) for testing the Headswap bridge.
+"""Baidu CarLife head unit emulator (Honda CR-V 2026, China) for testing the Stream bridge.
 
     adb reverse tcp:7240 tcp:7240
     python carlife_hu.py --duration 120

@@ -1,6 +1,6 @@
 # Автотесты UI на стенде ГУ
 
-Python прокликивает экран Headswap на эмуляторе ГУ CarLife (`carlife_hu.py`) и проверяет его без LLM:
+Python прокликивает экран Stream на эмуляторе ГУ CarLife (`carlife_hu.py`) и проверяет его без LLM:
 текст через OCR Windows, картинку через сравнение с эталоном. Телефон подключается по USB, как для `stand.ps1`.
 
 ## Что нужно
@@ -110,8 +110,8 @@ python -m pytest autotest/scenarios -v --lang all      # en ru ar fr zh-CN
 - Анимации Android на время прогона выключаются (`settings put global *_scale 0`), после `stop()` возвращаются;
   `--animations` оставляет их. Xiaomi без пункта «Отладка по USB (настройки безопасности)» это запрещает: стенд пишет
   в `actions.log` «animations stay on» и едет с анимациями.
-- Smoke и рабочий Headswap не активируются одновременно: shell делегирует права только одному приложению. Перед
-  стендом рабочий надо остановить (`adb shell am force-stop com.yegorkapomidorka.headswap`).
+- Smoke и рабочий Stream не активируются одновременно: shell делегирует права только одному приложению. Перед
+  стендом рабочий надо остановить (`adb shell am force-stop com.hp8crn9vmd.stream`).
 
 `check` считает пиксель изменившимся, если разница больше `tol` (24), а экран совпавшим, если таких пикселей не
 больше `max_ratio` (1 %). Часы и уведомления закрывать масками `(x, y, w, h)`.

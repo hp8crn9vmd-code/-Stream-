@@ -1,4 +1,4 @@
-"""Пилот: рабочий стол Headswap 4.x на ГУ honda 1280x720 (bridgeMode=desktop), на любом языке из --lang.
+"""Пилот: рабочий стол Stream 4.x на ГУ honda 1280x720 (bridgeMode=desktop), на любом языке из --lang.
 
 Тексты - ключами строк приложения (stand.R.<ключ>), координаты и маски - для 1280x720 слева направо; в арабском лаунчер
 зеркалится (рейка и часы справа), поэтому точки идут через stand.at(), рамки через stand.area().
@@ -39,7 +39,7 @@ SECTIONS = [
     ("l_sec_nav", "l_nav_restart"),
     ("l_sec_music", "l_s_autoplay"),
     ("l_sec_home", "l_s_layout"),
-    ("l_sec_system", "l_s_notifications"),  # не «Версия Headswap» (OCR читает её то так, то «Headswap ... | Версия») и не «Alice»: китайский OCR пишет «AIice»
+    ("l_sec_system", "l_s_notifications"),  # не «Версия Stream» (OCR читает её то так, то «Stream ... | Версия») и не «Alice»: китайский OCR пишет «AIice»
 ]
 
 

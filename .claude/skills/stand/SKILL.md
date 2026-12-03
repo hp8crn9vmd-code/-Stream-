@@ -1,6 +1,6 @@
 ---
 name: stand
-description: Поднимает стенд Headswap без машины — smoke-сборка на телефоне по USB и окно ГУ на ПК (эмулятор CarLife с видео, тачем мышью и кнопками руля). Используй, когда Егор говорит «открой стенд», «подними стенд», «запусти стенд», «покажи на стенде», «проверим на стенде», «/stand».
+description: Поднимает стенд Stream без машины — smoke-сборка на телефоне по USB и окно ГУ на ПК (эмулятор CarLife с видео, тачем мышью и кнопками руля). Используй, когда Егор говорит «открой стенд», «подними стенд», «запусти стенд», «покажи на стенде», «проверим на стенде», «/stand».
 ---
 
 # Стенд
@@ -20,7 +20,7 @@ powershell -File pc-headunit\stand.ps1             # без пересборки
 
 Параметры: `-Mode desktop|aa|keep` (bridgeMode, по умолчанию desktop), `-Size 1280x720` (под Vezel; 1920x720 — широкие ГУ), `-HuArgs '--touch-test'` (любые флаги `carlife_hu.py`), `-NoView`, `-Audio` (активация с `--audio`: звук рабочего стола по USB, ADR 0025).
 
-Звук: окно играет MEDIA и TTS в устройство вывода Windows по умолчанию (модуль `sounddevice`), `-HuArgs '--mute'` — без звука. С включённым «Звук через Headswap» телефон молчит — звук ушёл в ГУ. Тишина на телефоне при выключенном — сначала проверить громкость музыки на динамике (`dumpsys audio`, STREAM_MUSIC speaker).
+Звук: окно играет MEDIA и TTS в устройство вывода Windows по умолчанию (модуль `sounddevice`), `-HuArgs '--mute'` — без звука. С включённым «Звук через Stream» телефон молчит — звук ушёл в ГУ. Тишина на телефоне при выключенном — сначала проверить громкость музыки на динамике (`dumpsys audio`, STREAM_MUSIC speaker).
 
 Что делает скрипт: на время сборки убирает из debug-манифеста `TEMPLATE_RENDERER` (иначе smoke не встаёт рядом с release, ADR 0022), ставит smoke, пишет `bridgeMode`, активирует мост с ПК (`ManualAccessLauncher`), `adb reverse tcp:7240`, запускает `carlife_hu.py --view` и `BridgeService --ei debug_tcp 7240`. Логи эмулятора и телефона кладёт в `pc-headunit/out/stand-<время>/`.
 
@@ -42,7 +42,7 @@ Get-Process python | ? MainWindowTitle -like 'CarLife HU*' | select Id,MainWindo
 
 ## Остановить
 
-Закрыть окно или `Get-Process python | ? MainWindowTitle -like 'CarLife HU*' | Stop-Process`. Smoke с телефона удалять только по просьбе: `adb uninstall com.yegorkapomidorka.headswap.smoke`.
+Закрыть окно или `Get-Process python | ? MainWindowTitle -like 'CarLife HU*' | Stop-Process`. Smoke с телефона удалять только по просьбе: `adb uninstall com.hp8crn9vmd.stream.smoke`.
 
 ## Подводные камни
 

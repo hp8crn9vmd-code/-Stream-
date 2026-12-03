@@ -161,8 +161,8 @@ ffmpeg -f h264 -i video.h264 -vf signalstats,metadata=print -f null -
 
 ## Источники
 
-- `headswap-logs/video-dump-20261111-late/video-desktop-20261111-184528.*` —
+- `stream-logs/video-dump-20261111-late/video-desktop-20261111-184528.*` —
   full range, общее мерцание (видео `мерцание6.mp4`).
-- `headswap-logs/video-dump-20261111-range/video-desktop-final-20261111-193543.*` —
+- `stream-logs/video-dump-20261111-range/video-desktop-final-20261111-193543.*` —
   limited range + BT.709, остаточное локальное мерцание
   (видео `мерцает зелёная кнопка и карта.mp4`).

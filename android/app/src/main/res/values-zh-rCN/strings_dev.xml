@@ -96,7 +96,7 @@
     <string name="dev_open_failed">无法打开：%1$s</string>
 
     <string name="dev_clear_title">清除日志？</string>
-    <string name="dev_clear_message">屏幕上的日志行将被清除，旧的 headswap-*.log 文件将被删除。当前文件会保留。</string>
+    <string name="dev_clear_message">屏幕上的日志行将被清除，旧的 stream-*.log 文件将被删除。当前文件会保留。</string>
     <string name="dev_clear_confirm">清除</string>
     <string name="dev_clear_cancel">取消</string>
     <plurals name="dev_deleted_old_files">

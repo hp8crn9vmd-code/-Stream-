@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Диагноз по логу Headswap: вероятные причины проблемы и что делать.
+"""Диагноз по логу Stream: вероятные причины проблемы и что делать.
 
 Запуск:  python -X utf8 tools/logdiag.py <zip|папка|файл.log> [--json] [--all]
 
@@ -110,7 +110,7 @@ def facts_of(path, rules):
         sdk = None
     f = {
         "lines": r.get("lines") or 0,
-        "version": env.get("headswap"),
+        "version": env.get("stream"),
         "device": env.get("device"),
         "android": env.get("android"),
         "sdk": sdk,
@@ -191,8 +191,8 @@ def diagnose(f, found, rules):
             v = vtuple(f.get("version"))
             if v is not None and v >= vtuple(fixed):
                 continue  # уже исправлено в версии юзера — эта причина не та
-            advice = f"Обновите Headswap до {fixed} или новее (последняя {rules['latest']}): там это исправлено. " + advice
-            steps.insert(0, f"Обновите Headswap до {fixed} или новее")
+            advice = f"Обновите Stream до {fixed} или новее (последняя {rules['latest']}): там это исправлено. " + advice
+            steps.insert(0, f"Обновите Stream до {fixed} или новее")
         evidence = []
         for k in rule.get("evidence", []):
             e = found.get(k)
@@ -214,7 +214,7 @@ def diagnose(f, found, rules):
 def summary_line(f):
     parts = []
     if f["version"]:
-        parts.append(f"Headswap {f['version']}")
+        parts.append(f"Stream {f['version']}")
     if f["device"]:
         parts.append(f"{f['device']}" + (f", Android {f['android']}" if f["android"] else ""))
     if f["hu"]:

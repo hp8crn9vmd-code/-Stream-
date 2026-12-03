@@ -13,11 +13,11 @@
     <string name="theme_dark">Sombre</string>
 
     <string name="set_sound">Son</string>
-    <string name="set_usb_audio_title">Son via Headswap</string>
+    <string name="set_usb_audio_title">Son via STREAM</string>
     <string name="set_usb_audio_sub">Vers les haut-parleurs de la voiture par câble ou Wi-Fi. Désactivé : via Bluetooth</string>
     <string name="set_usb_audio_desktop">Pour avoir le son du bureau, activez à nouveau l\'accès. D\'ici là, le son passe par Bluetooth</string>
     <string name="set_calls_title">Signaler les appels à l\'autoradio</string>
-    <string name="set_calls_sub">Nécessite l\'autorisation « Téléphone » : Headswap détecte un appel entrant et le signale à la voiture, la musique est coupée pendant l\'appel</string>
+    <string name="set_calls_sub">Nécessite l\'autorisation « Téléphone » : STREAM détecte un appel entrant et le signale à la voiture, la musique est coupée pendant l\'appel</string>
 
     <string name="eq_title">Égaliseur</string>
     <string name="eq_presets">Préréglage</string>
@@ -34,8 +34,8 @@
     <string name="eq_hz">%1$s Hz</string>
     <string name="eq_khz">%1$s kHz</string>
     <string name="eq_note">Musique uniquement : les instructions de navigation et la voix ne sont pas traitées. Fonctionne par câble et en Wi-Fi, s\'applique instantanément.</string>
-    <string name="eq_usb_only">Fonctionne uniquement avec le son via Headswap ; le son passe actuellement par Bluetooth</string>
-    <string name="eq_sum_usb_only">Fonctionne uniquement avec le son via Headswap</string>
+    <string name="eq_usb_only">Fonctionne uniquement avec le son via STREAM ; le son passe actuellement par Bluetooth</string>
+    <string name="eq_sum_usb_only">Fonctionne uniquement avec le son via STREAM</string>
     <string name="eq_sum">égaliseur : %1$s</string>
 
     <string name="set_video">Vidéo</string>
@@ -105,7 +105,7 @@
     <string name="set_sec_sound">Son et microphone</string>
     <string name="apps_warn_banner">Attention ! Regardez des vidéos uniquement à l\'arrêt.</string>
     <string name="apps_warn_title">Vidéo et conduite</string>
-    <string name="apps_warn_text">Headswap ne bloque pas la vidéo lorsque la voiture roule. Le conducteur est responsable de la sécurité : ne regardez pas de vidéo en conduisant, utilisez-la uniquement à l\'arrêt.</string>
+    <string name="apps_warn_text">STREAM ne bloque pas la vidéo lorsque la voiture roule. Le conducteur est responsable de la sécurité : ne regardez pas de vidéo en conduisant, utilisez-la uniquement à l\'arrêt.</string>
     <string name="apps_warn_ok">Compris</string>
     <string name="apps_download">Télécharger</string>
     <string name="apps_open">Ouvrir</string>
@@ -124,7 +124,7 @@
     <string name="set_help">Aide</string>
     <string name="set_sum_appearance">Langue : %1$s · thème : %2$s</string>
     <string name="set_sum_mic">microphone : %1$s</string>
-    <string name="set_footer">Headswap %1$s</string>
+    <string name="set_footer">STREAM %1$s</string>
 
     <!-- Video modes (VideoMode) -->
     <string name="video_r800_title">800×480</string>
@@ -272,15 +272,15 @@
     <string name="car_value_keep">Inchangé</string>
     <string name="car_apply">Appliquer</string>
 
-    <!-- Bridge mode: Android Auto / Headswap Desktop (SettingsSection.MODE) -->
+    <!-- Bridge mode: Android Auto / Stream Desktop (SettingsSection.MODE) -->
     <string name="bm_title">Mode</string>
     <string name="bm_aa_note">L\'autoradio affiche Android Auto depuis votre téléphone.</string>
     <string name="bm_own_launcher">Lanceur intégré</string>
     <string name="bm_launcher_title">Choisissez un lanceur</string>
-    <string name="bm_hide_recents_title">Masquer Headswap des applis récentes</string>
-    <string name="bm_hide_recents_sub">Pas de carte à balayer par erreur. Ouvrez Headswap depuis son icône</string>
+    <string name="bm_hide_recents_title">Masquer STREAM des applis récentes</string>
+    <string name="bm_hide_recents_sub">Pas de carte à balayer par erreur. Ouvrez STREAM depuis son icône</string>
     <string name="bm_auto_react_title">Rétablir l’activation</string>
-    <string name="bm_auto_react_sub">Activation perdue : Headswap se réactive à l’ouverture, sans Wi-Fi jusqu’au redémarrage. Débogage USB requis</string>
+    <string name="bm_auto_react_sub">Activation perdue : STREAM se réactive à l’ouverture, sans Wi-Fi jusqu’au redémarrage. Débogage USB requis</string>
     <string name="bm_need_13">Android 13+ requis</string>
     <string name="bm_sum_state">%1$s · %2$s</string>
     <string name="bm_act_on">Activé</string>

@@ -11,11 +11,11 @@
     <string name="theme_dark">Dark</string>
 
     <string name="set_sound">Sound</string>
-    <string name="set_usb_audio_title">Sound through Headswap</string>
+    <string name="set_usb_audio_title">Sound through STREAM</string>
     <string name="set_usb_audio_sub">To the car speakers over cable or Wi-Fi. Off: over Bluetooth</string>
     <string name="set_usb_audio_desktop">To get desktop sound, activate access again. Until then sound goes over Bluetooth</string>
     <string name="set_calls_title">Tell the head unit about calls</string>
-    <string name="set_calls_sub">Needs the “Phone” permission: Headswap learns about an incoming call and tells the car, music is muted for the call</string>
+    <string name="set_calls_sub">Needs the “Phone” permission: STREAM learns about an incoming call and tells the car, music is muted for the call</string>
 
     <string name="eq_title">Equalizer</string>
     <string name="eq_presets">Preset</string>
@@ -32,8 +32,8 @@
     <string name="eq_hz">%1$s Hz</string>
     <string name="eq_khz">%1$s kHz</string>
     <string name="eq_note">Music only: navigation prompts and voice are not processed. Works over cable and Wi-Fi, applies instantly.</string>
-    <string name="eq_usb_only">Works only with sound through Headswap; sound now goes over Bluetooth</string>
-    <string name="eq_sum_usb_only">Works only with sound through Headswap</string>
+    <string name="eq_usb_only">Works only with sound through STREAM; sound now goes over Bluetooth</string>
+    <string name="eq_sum_usb_only">Works only with sound through STREAM</string>
     <string name="eq_sum">equalizer: %1$s</string>
 
     <string name="set_video">Video</string>
@@ -108,7 +108,7 @@
     <string name="set_sec_sound">Sound and microphone</string>
     <string name="apps_warn_banner">Warning! Watch video only while parked.</string>
     <string name="apps_warn_title">Video and driving</string>
-    <string name="apps_warn_text">Headswap does not block video while the car is moving. The driver is responsible for safety: do not watch video while driving, use it only when parked.</string>
+    <string name="apps_warn_text">STREAM does not block video while the car is moving. The driver is responsible for safety: do not watch video while driving, use it only when parked.</string>
     <string name="apps_warn_ok">Got it</string>
     <string name="apps_download">Download</string>
     <string name="apps_open">Open</string>
@@ -127,7 +127,7 @@
     <string name="set_help">Help</string>
     <string name="set_sum_appearance">Language: %1$s · theme: %2$s</string>
     <string name="set_sum_mic">microphone: %1$s</string>
-    <string name="set_footer">Headswap %1$s</string>
+    <string name="set_footer">STREAM %1$s</string>
 
     <!-- Video modes (VideoMode) -->
     <string name="video_r800_title">800×480</string>
@@ -244,7 +244,7 @@
     <string name="wl_mode_box">Box in USB</string>
     <string name="wl_mode_box_sub">An adapter in the car\'s USB port instead of a cable</string>
     <string name="wl_cable_title">The cable comes first</string>
-    <string name="wl_cable_sub">Plug in a cable and Headswap switches to USB at once</string>
+    <string name="wl_cable_sub">Plug in a cable and STREAM switches to USB at once</string>
     <string name="wl_setup_title">Set up once</string>
     <string name="wl_p2p_s1">Connect the phone to the car\'s Bluetooth</string>
     <string name="wl_p2p_s2">Turn Wi-Fi on, hotspot off</string>
@@ -332,18 +332,18 @@
     <string name="car_value_keep">Unchanged</string>
     <string name="car_apply">Apply</string>
 
-    <!-- Bridge mode: Android Auto / Headswap Desktop (SettingsSection.MODE) -->
+    <!-- Bridge mode: Android Auto / Stream Desktop (SettingsSection.MODE) -->
     <string name="bm_title">Mode</string>
     <string name="bm_aa" translatable="false">Android Auto</string>
-    <string name="bm_desktop" translatable="false">Headswap Desktop</string>
+    <string name="bm_desktop" translatable="false">STREAM Desktop</string>
     <string name="bm_aa_note">The head unit shows Android Auto from your phone.</string>
     <string name="bm_own_launcher">Own launcher</string>
     <string name="bm_launcher_title">Choose a launcher</string>
-    <string name="bm_hide_recents_title">Hide Headswap from Recents</string>
-    <string name="bm_hide_recents_sub">No card to swipe away by accident. Open Headswap from its icon</string>
+    <string name="bm_hide_recents_title">Hide STREAM from Recents</string>
+    <string name="bm_hide_recents_sub">No card to swipe away by accident. Open STREAM from its icon</string>
     <string name="bm_auto_react_title">Restore activation</string>
-    <string name="bm_auto_react_sub">If activation is lost, Headswap activates again when opened, without Wi-Fi until a reboot. Needs USB debugging on</string>
-    <string name="bm_launcher_own" translatable="false">Headswap</string>
+    <string name="bm_auto_react_sub">If activation is lost, STREAM activates again when opened, without Wi-Fi until a reboot. Needs USB debugging on</string>
+    <string name="bm_launcher_own" translatable="false">STREAM</string>
     <string name="bm_need_13">Android 13+ required</string>
     <string name="bm_sum_state">%1$s · %2$s</string>
     <string name="bm_act_on">Activated</string>
@@ -374,7 +374,7 @@
     <string name="fl_confirm_sub">CarPlay will stop working. You can bring it back at any time by restoring the factory firmware.</string>
     <string name="fl_btn_flash">Flash</string>
     <string name="fl_t_confirm_stock">Restore factory firmware?</string>
-    <string name="fl_confirm_stock_sub">The box will be stock again, Headswap will not work through it.</string>
+    <string name="fl_confirm_stock_sub">The box will be stock again, STREAM will not work through it.</string>
     <string name="fl_btn_restore">Restore</string>
     <string name="fl_t_flashing">Flashing</string>
     <string name="fl_flashing_sub">Do not unplug the box</string>

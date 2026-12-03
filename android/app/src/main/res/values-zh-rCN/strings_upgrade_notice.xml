@@ -2,7 +2,7 @@
 <!-- 升级到 2.6.0 后仅显示一次的窗口：已移除无障碍服务，车机服务需手动启动 -->
 <resources>
     <string name="upg_title">不再需要无障碍服务！！！</string>
-    <string name="upg_lead">Headswap 不再申请无障碍权限，也不会再自动重启车机服务。</string>
+    <string name="upg_lead">STREAM 不再申请无障碍权限，也不会再自动重启车机服务。</string>
     <string name="upg_pros">优点</string>
     <string name="upg_pro_1">连接时无需解锁手机</string>
     <string name="upg_pro_2">无需开启有风险的无障碍设置</string>

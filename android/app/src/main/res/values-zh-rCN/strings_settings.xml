@@ -11,11 +11,11 @@
     <string name="theme_dark">深色</string>
 
     <string name="set_sound">声音</string>
-    <string name="set_usb_audio_title">通过 Headswap 播放声音</string>
+    <string name="set_usb_audio_title">通过 STREAM 播放声音</string>
     <string name="set_usb_audio_sub">通过数据线或 Wi-Fi 输出到车载扬声器。关闭后：通过蓝牙播放</string>
-    <string name="set_usb_audio_desktop">要在桌面模式下通过 Headswap 播放声音，请重新激活访问权限。在此之前，声音通过蓝牙播放</string>
+    <string name="set_usb_audio_desktop">要在桌面模式下通过 STREAM 播放声音，请重新激活访问权限。在此之前，声音通过蓝牙播放</string>
     <string name="set_calls_title">向车机通报通话</string>
-    <string name="set_calls_sub">需要“电话”权限：Headswap 会获知来电并通知车机，通话期间音乐会静音</string>
+    <string name="set_calls_sub">需要“电话”权限：STREAM 会获知来电并通知车机，通话期间音乐会静音</string>
 
     <string name="eq_title">均衡器</string>
     <string name="eq_presets">预设</string>
@@ -32,8 +32,8 @@
     <string name="eq_hz">%1$s Hz</string>
     <string name="eq_khz">%1$s kHz</string>
     <string name="eq_note">仅对音乐生效：导航提示音和语音不会被处理。通过数据线和 Wi-Fi 均可使用，即时生效。</string>
-    <string name="eq_usb_only">仅在通过 Headswap 播放声音时有效；当前声音通过蓝牙播放</string>
-    <string name="eq_sum_usb_only">仅在通过 Headswap 播放声音时有效</string>
+    <string name="eq_usb_only">仅在通过 STREAM 播放声音时有效；当前声音通过蓝牙播放</string>
+    <string name="eq_sum_usb_only">仅在通过 STREAM 播放声音时有效</string>
     <string name="eq_sum">均衡器：%1$s</string>
 
     <string name="set_video">视频</string>
@@ -103,7 +103,7 @@
     <string name="set_sec_sound">声音和麦克风</string>
     <string name="apps_warn_banner">注意！请仅在停车时观看视频。</string>
     <string name="apps_warn_title">视频与驾驶</string>
-    <string name="apps_warn_text">Headswap 不会在车辆行驶时屏蔽视频。安全由驾驶员负责：请勿在驾驶时观看视频，仅在停车时使用。</string>
+    <string name="apps_warn_text">STREAM 不会在车辆行驶时屏蔽视频。安全由驾驶员负责：请勿在驾驶时观看视频，仅在停车时使用。</string>
     <string name="apps_warn_ok">知道了</string>
     <string name="apps_download">下载</string>
     <string name="apps_open">打开</string>
@@ -122,7 +122,7 @@
     <string name="set_help">帮助</string>
     <string name="set_sum_appearance">语言：%1$s · 主题：%2$s</string>
     <string name="set_sum_mic">麦克风：%1$s</string>
-    <string name="set_footer">Headswap %1$s</string>
+    <string name="set_footer">STREAM %1$s</string>
 
     <!-- 视频模式（VideoMode） -->
     <string name="video_r800_title">800×480</string>
@@ -235,7 +235,7 @@
     <string name="wl_mode_box">USB 盒子</string>
     <string name="wl_mode_box_sub">插在车机 USB 口的适配器，代替数据线</string>
     <string name="wl_cable_title">数据线优先</string>
-    <string name="wl_cable_sub">插入数据线后，Headswap 会立即切换到 USB</string>
+    <string name="wl_cable_sub">插入数据线后，STREAM 会立即切换到 USB</string>
     <string name="wl_setup_title">只需设置一次</string>
     <string name="wl_p2p_s1">将手机连接到车机蓝牙</string>
     <string name="wl_p2p_s2">开启 Wi-Fi，关闭热点</string>
@@ -323,15 +323,15 @@
     <string name="car_value_keep">保持不变</string>
     <string name="car_apply">应用</string>
 
-    <!-- 桥接模式：Android Auto / Headswap Desktop（SettingsSection.MODE） -->
+    <!-- 桥接模式：Android Auto / Stream Desktop（SettingsSection.MODE） -->
     <string name="bm_title">模式</string>
     <string name="bm_aa_note">车机显示手机上的 Android Auto。</string>
     <string name="bm_own_launcher">自带桌面</string>
     <string name="bm_launcher_title">选择桌面</string>
-    <string name="bm_hide_recents_title">在最近任务中隐藏 Headswap</string>
-    <string name="bm_hide_recents_sub">没有卡片可误划掉。从图标打开 Headswap</string>
+    <string name="bm_hide_recents_title">在最近任务中隐藏 STREAM</string>
+    <string name="bm_hide_recents_sub">没有卡片可误划掉。从图标打开 STREAM</string>
     <string name="bm_auto_react_title">自动恢复激活</string>
-    <string name="bm_auto_react_sub">激活丢失时，打开 Headswap 会自动重新激活，重启前无需 Wi-Fi。需开启 USB 调试</string>
+    <string name="bm_auto_react_sub">激活丢失时，打开 STREAM 会自动重新激活，重启前无需 Wi-Fi。需开启 USB 调试</string>
     <string name="bm_need_13">需要 Android 13 及以上</string>
     <string name="bm_sum_state">%1$s · %2$s</string>
     <string name="bm_act_on">已激活</string>
@@ -371,7 +371,7 @@
     <string name="fl_confirm_sub">CarPlay 将不可用。随时可以通过恢复出厂固件找回。</string>
     <string name="fl_btn_flash">刷写</string>
     <string name="fl_t_confirm_stock">恢复出厂固件？</string>
-    <string name="fl_confirm_stock_sub">盒子将恢复为出厂状态，Headswap 将无法通过它工作。</string>
+    <string name="fl_confirm_stock_sub">盒子将恢复为出厂状态，STREAM 将无法通过它工作。</string>
     <string name="fl_btn_restore">恢复</string>
     <string name="fl_t_flashing">正在刷写</string>
     <string name="fl_flashing_sub">请勿断开盒子的电源</string>

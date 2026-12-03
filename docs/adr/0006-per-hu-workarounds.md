@@ -19,7 +19,7 @@
 ## Альтернативы
 
 - Глобальный keepalive (1.1.6) — ошибка, разнесён по ГУ в PR #18.
-- Самообучаемый `PauseKeepalive` — отложен после 3.0.0. Форк github.com/mhzsajan/headswap (reliability-форк на базе
+- Самообучаемый `PauseKeepalive` — отложен после 3.0.0. Форк github.com/mhzsajan/stream (reliability-форк на базе
   2.5.0, сборки `2.5.0-reliability5`), файл `PauseKeepalive.kt`. Идея: канал, оборвавшийся на PAUSE через ≥ 3,5 с
   с пустым VIDEO_DATA, запоминается по паре «канал/транспорт», и дальше heartbeat шлётся сразу. Заменил бы ручные
   флаги h93, h222, h224, h425, h211. Исключения: «Стоп» пользователя, heartbeat уже слали, Desay G6S по USB.

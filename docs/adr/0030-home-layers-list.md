@@ -2,7 +2,7 @@
 
 - Статус: принято
 - Дата: 2026-11-06
-- Источники: разговор с Егором 06.11, макет на холсте «Headswap Desktop — лаунчер 4.0» (SettingsHomeLayout,
+- Источники: разговор с Егором 06.11, макет на холсте «Stream Desktop — лаунчер 4.0» (SettingsHomeLayout,
   SettingsHomeLayers), `launcher/HomeTilesLogic.kt` (`Layer`, `LayerList`, `HomeTilesLogic`), `launcher/LayersUi.kt`
 
 ## Контекст

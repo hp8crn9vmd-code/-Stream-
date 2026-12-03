@@ -1,4 +1,4 @@
-"""Стенд для автотестов: эмулятор ГУ CarLife в этом процессе + мост Headswap на телефоне по USB.
+"""Стенд для автотестов: эмулятор ГУ CarLife в этом процессе + мост Stream на телефоне по USB.
 
 Стенд тот же, что у stand.ps1, только без окна: кадры декодирует ffmpeg в numpy (размер видео 1:1, координаты касаний =
 пиксели кадра), а касания и кнопки шлёт тест. Подготовку телефона (сборка smoke, установка, bridgeMode, активация,
@@ -34,7 +34,7 @@ from . import compare as C      # noqa: E402
 from .ocr import Rect, WinOcr, Word, find_in, lines_text, truncated   # noqa: E402
 from .strings import Strings    # noqa: E402
 
-PKG = "com.yegorkapomidorka.headswap.smoke"
+PKG = "com.hp8crn9vmd.stream.smoke"
 REFS = HERE / "refs"
 DECODER_ARGS = ("-threads", "1")    # без многопоточного декодера ffmpeg не держит у себя последние кадры
 
@@ -117,7 +117,7 @@ class Stand:
         # играющая музыка меняет главный экран и порядок плееров в настройках; autoplay выключает stand.ps1
         subprocess.run(["adb", "shell", "cmd", "media_session", "dispatch", "pause"], capture_output=True, timeout=15)
         time.sleep(0.5)
-        self._adb("shell", "am", "start-foreground-service", "-n", f"{PKG}/com.yegorkapomidorka.headswap.BridgeService",
+        self._adb("shell", "am", "start-foreground-service", "-n", f"{PKG}/com.hp8crn9vmd.stream.BridgeService",
                   "--ei", "debug_tcp", "7240")
         self.act("bridge started")
         if not self.hu.session_up.wait(session_timeout):

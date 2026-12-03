@@ -5,18 +5,18 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Release key lives outside the project: %USERPROFILE%\.android-keys\headswap-release.properties
+// Release key lives outside the project: %USERPROFILE%\.android-keys\stream-release.properties
 val releaseProps = Properties().apply {
-    val f = file("${System.getProperty("user.home")}/.android-keys/headswap-release.properties")
+    val f = file("${System.getProperty("user.home")}/.android-keys/stream-release.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
-    namespace = "com.yegorkapomidorka.headswap"
+    namespace = "com.hp8crn9vmd.stream"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.yegorkapomidorka.headswap"
+        applicationId = "com.hp8crn9vmd.stream"
         minSdk = 29
         targetSdk = 37
         versionCode = 84
@@ -111,11 +111,11 @@ androidComponents {
 
 dependencies {
     implementation("androidx.annotation:annotation:1.8.1")
-    // активация Headswap Desktop с самого телефона: пейринг и подключение к своему adbd по беспроводной отладке
+    // активация Stream Desktop с самого телефона: пейринг и подключение к своему adbd по беспроводной отладке
     implementation("com.flyfishxu:kadb:2.1.5")
     // Kadb.pair - suspend; зовём из рабочего потока через runBlocking
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
-    // лаунчер Headswap Desktop: без material3 и иконок, свой дизайн на foundation
+    // лаунчер Stream Desktop: без material3 и иконок, свой дизайн на foundation
     implementation(platform("androidx.compose:compose-bom:2025.10.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
@@ -129,12 +129,12 @@ dependencies {
 }
 
 // Сертификаты head unit AA (assets/aa/<профиль>/cert.pem, key.pem) не в git, в свежем worktree их нет.
-// Подтягиваем из основного checkout (родитель git common dir) или из HEADSWAP_AA_CERTS / -Pheadswap.aaCertsDir.
+// Подтягиваем из основного checkout (родитель git common dir) или из STREAM_AA_CERTS / -Pstream.aaCertsDir.
 // Release без них не собираем: APK без сертификатов падает у юзера с «Нет сертификата head unit».
 val syncAaCerts = tasks.register("syncAaCerts") {
     val dst = file("src/main/assets/aa")
     val root = projectDir
-    val override = System.getenv("HEADSWAP_AA_CERTS") ?: (project.findProperty("headswap.aaCertsDir") as String?)
+    val override = System.getenv("STREAM_AA_CERTS") ?: (project.findProperty("stream.aaCertsDir") as String?)
     val release = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
     doLast {
         val need = listOf("hur", "jvc").flatMap { p -> listOf("$p/cert.pem", "$p/key.pem") }
@@ -162,7 +162,7 @@ val syncAaCerts = tasks.register("syncAaCerts") {
         if (left.isNotEmpty()) {
             // по-английски: консоль Windows в cp1251/cp866 превращает кириллицу в кашу
             val msg = "AA head unit certs missing in $dst: ${left.joinToString()}. " +
-                "Put them there or point HEADSWAP_AA_CERTS / -Pheadswap.aaCertsDir to a directory with them"
+                "Put them there or point STREAM_AA_CERTS / -Pstream.aaCertsDir to a directory with them"
             if (release) throw GradleException(msg) else logger.warn("syncAaCerts: $msg")
         }
     }

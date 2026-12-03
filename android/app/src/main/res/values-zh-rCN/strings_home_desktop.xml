@@ -12,7 +12,7 @@
     <string name="home_desk_st_needed_again">需要重新激活</string>
     <string name="home_desk_st_error">错误</string>
 
-    <string name="home_desk_title_activate">激活 Headswap</string>
+    <string name="home_desk_title_activate">激活 STREAM</string>
     <string name="home_desk_title_error">桌面未能启动</string>
 
     <string name="home_desk_sub_activate">需要通过“无线调试”进行一次性激活。</string>

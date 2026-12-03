@@ -8,7 +8,7 @@ import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import logdigest  # noqa: E402
 
-DEVICE = """Headswap 1.1.6
+DEVICE = """Stream 1.1.6
 Время: 2026-10-12 10:00:00 +0300
 Устройство: Google Pixel 8, Android 16 (SDK 36), BP1A
 Аптайм: 1000 с
@@ -83,14 +83,14 @@ class DigestTest(unittest.TestCase):
         os.makedirs(os.path.join(d, "logs"))
         with open(os.path.join(d, "device.txt"), "w", encoding="utf-8") as f:
             f.write(DEVICE)
-        with open(os.path.join(d, "logs", "headswap-20261012-085900.log"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "logs", "stream-20261012-085900.log"), "w", encoding="utf-8") as f:
             f.write(LOG)
         with open(os.path.join(d, "logcat-20261012-090200.txt"), "w", encoding="utf-8") as f:
             f.write(LOGCAT)
-        self.zip = os.path.join(d, "headswap-20261012-100000.zip")
+        self.zip = os.path.join(d, "stream-20261012-100000.zip")
         with zipfile.ZipFile(self.zip, "w") as z:
             z.write(os.path.join(d, "device.txt"), "device.txt")
-            z.write(os.path.join(d, "logs", "headswap-20261012-085900.log"), "logs/headswap-20261012-085900.log")
+            z.write(os.path.join(d, "logs", "stream-20261012-085900.log"), "logs/stream-20261012-085900.log")
         self.dir = d
 
     def tearDown(self):
@@ -99,12 +99,12 @@ class DigestTest(unittest.TestCase):
     def test_zip(self):
         r = logdigest.digest(self.zip)
         env = r["env"]
-        self.assertEqual(env["headswap"], "1.1.6")
+        self.assertEqual(env["stream"], "1.1.6")
         self.assertEqual(env["android"], "16")
         self.assertEqual(env["hu"], ["Honda CR-V x1"])
         self.assertEqual(env["protocol"], "2.0")
         self.assertTrue(env["auth"].startswith("есть"))
-        self.assertEqual(r["truncated"], ["logs/headswap-20261012-085900.log"])
+        self.assertEqual(r["truncated"], ["logs/stream-20261012-085900.log"])
 
         (s,) = r["sessions"]
         self.assertEqual(s["start"], "09:00:00")

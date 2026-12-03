@@ -2,8 +2,8 @@
 
 - Статус: принято
 - Дата: 2026-11-10 (обновлено 2026-11-11: всё под presets CR-V)
-- Источники: логи `headswap-20261106-103854-мигание.zip` (4.0.0-beta8),
-  `headswap-20261110-025451-*.log` (4.1.1), CR-V 2026 Hybrid / SEMIDRIVE X9,
+- Источники: логи `stream-20261106-103854-мигание.zip` (4.0.0-beta8),
+  `stream-20261110-025451-*.log` (4.1.1), CR-V 2026 Hybrid / SEMIDRIVE X9,
   `aa/DesktopVideoQuality.kt`, `aa/DesktopVideoSelection.kt`, `CarLifeSession.kt`, `aa/BitratePolicy.kt`,
   `aa/AaBridge.kt` (`IdrSplice`), `aa/CarPreset.kt` (`CarSettings`)
 

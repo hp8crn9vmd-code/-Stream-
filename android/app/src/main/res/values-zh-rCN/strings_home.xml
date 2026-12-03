@@ -24,8 +24,8 @@
     <string name="home_sub_parked">车机服务一直在后台运行。下次出行时，只需连接数据线。</string>
     <string name="home_sub_server_down">Android 关闭了车机服务。请重新开启：Android Auto → ⋮ →“启动车机服务”。</string>
     <string name="home_sub_ready">请用 USB 数据线将手机连接到车机。</string>
-    <string name="home_sub_unknown">Headswap 无法检查服务状态。请打开 Android Auto → ⋮：如果看到“停止车机服务”，说明服务正在运行；如果看到“启动车机服务”，请将其开启。</string>
-    <string name="home_sub_checking">需要几秒钟：Headswap 会短暂连接 Android Auto。</string>
+    <string name="home_sub_unknown">STREAM 无法检查服务状态。请打开 Android Auto → ⋮：如果看到“停止车机服务”，说明服务正在运行；如果看到“启动车机服务”，请将其开启。</string>
+    <string name="home_sub_checking">需要几秒钟：STREAM 会短暂连接 Android Auto。</string>
     <string name="home_sub_parked_unknown">下次出行：连接数据线即可。如果没有出现 Android Auto，请检查车机服务：Android Auto → ⋮。</string>
 
     <!-- 主屏幕：如何启动车机服务（粗体 = 需要点按的内容） -->
@@ -84,12 +84,12 @@
     <string name="mock_menu_help">帮助和反馈</string>
     <string name="mock_menu_start">启动车机服务</string>
     <string name="mock_menu_exit">退出开发者模式</string>
-    <string name="mock_notif_now">Headswap · 现在</string>
+    <string name="mock_notif_now">STREAM · 现在</string>
     <string name="mock_bg_activity">电池优化</string>
     <string name="mock_bg_no_limits">无限制</string>
     <string name="mock_bg_no_limits_sub">省电模式不会限制该应用的后台运行</string>
     <string name="mock_bg_autostart">自启动</string>
-    <string name="mock_mic_question">允许 Headswap 录音吗？</string>
+    <string name="mock_mic_question">允许 STREAM 录音吗？</string>
     <string name="mock_mic_while_using">仅在使用该应用时允许</string>
     <string name="mock_mic_once">仅限这一次</string>
     <string name="mock_mic_deny">不允许</string>
@@ -97,7 +97,7 @@
     <string name="mock_bt_connected">已连接</string>
     <string name="mock_loc_use">使用位置信息</string>
     <string name="mock_loc_use_sub">拥有此权限的应用可以获取您的位置信息。</string>
-    <string name="mock_usb_question">要打开 Headswap 来处理此 USB 配件吗？</string>
+    <string name="mock_usb_question">要打开 STREAM 来处理此 USB 配件吗？</string>
     <string name="mock_usb_default">默认情况下用于该 USB 配件</string>
     <string name="mock_dev_title">开发者选项</string>
     <string name="mock_dev_wifi">无线调试</string>

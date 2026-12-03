@@ -126,4 +126,4 @@ USB AOA and Wi-Fi are alternative transport options, subject to receiver support
 - [HeadSwap](https://github.com/YegorkaPomidorka/headswap) — reference for CarLife bridging, transport and media processing.
 - [DRIVELINK](https://github.com/hp8crn9vmd-code/DRIVELINK) — reference for capability discovery, adaptive display, verified settings and recovery.
 
-These are engineering references, not a claim that their code has been imported. Any reuse must respect applicable licenses and attribution. Implementation, build status and physical vehicle compatibility require separate verification.
+STREAM incorporates the original HeadSwap source snapshot at commit 248db6baedcf70531115d5008d04598f4f74d402, with subsequent branding changes. HeadSwap is by Yegor (YegorkaPomidorka), copyright and source notices remain applicable. See [LICENSE](LICENSE) (GNU GPL v3.0) and original file-level notices. DRIVELINK remains an engineering reference. Implementation, build status and physical vehicle compatibility require separate verification.

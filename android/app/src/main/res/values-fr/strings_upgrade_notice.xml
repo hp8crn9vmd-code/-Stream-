@@ -2,7 +2,7 @@
 <!-- One-time window after updating to 2.6.0: accessibility service removed, head unit server is started by hand -->
 <resources>
     <string name="upg_title">Fini le service d\'accessibilité !!!</string>
-    <string name="upg_lead">Headswap ne demande plus l\'accessibilité et ne redémarre plus automatiquement le serveur de l\'autoradio.</string>
+    <string name="upg_lead">STREAM ne demande plus l\'accessibilité et ne redémarre plus automatiquement le serveur de l\'autoradio.</string>
     <string name="upg_pros">Avantages</string>
     <string name="upg_pro_1">Plus besoin de déverrouiller le téléphone pour se connecter</string>
     <string name="upg_pro_2">Plus besoin d\'autoriser des réglages d\'accessibilité risqués</string>

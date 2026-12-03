@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- launcher/*: Headswap Desktop launcher on the car display -->
+    <!-- launcher/*: Stream Desktop launcher on the car display -->
     <string name="l_connecting">Connecting the desktop…</string>
     <string name="l_all_apps">All apps</string>
     <string name="l_choose_app">Choose an app</string>
@@ -144,7 +144,7 @@
     <string name="l_s_wallpaper_sub_glass">Behind the glass on the whole desktop</string>
     <string name="l_s_wallpaper_sub_solid">Works only with the Glass style</string>
     <string name="l_s_wallpaper_none">None</string>
-    <string name="l_s_wallpaper_headswap">Headswap</string>
+    <string name="l_s_wallpaper_stream">STREAM</string>
     <string name="l_s_wallpaper_mountains">Mountains</string>
     <string name="l_s_wallpaper_tree">Tree</string>
     <string name="l_s_wallpaper_winter_road">Road</string>

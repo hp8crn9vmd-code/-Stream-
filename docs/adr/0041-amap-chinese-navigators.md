@@ -2,7 +2,7 @@
 
 - Статус: принято
 - Дата: 2026-11-16
-- Источники: форк TNTfish/headswap (коммиты 870d2943, ce9cd6cc, e8ccde54, de8b96e1), закрытые PR #200 и #213,
+- Источники: форк TNTfish/stream (коммиты 870d2943, ce9cd6cc, e8ccde54, de8b96e1), закрытые PR #200 и #213,
   `launcher/LauncherLogic.kt` (`NavigatorPick`), `launcher/LauncherSettings.kt`, `AppLocale.kt`
 
 ## Контекст

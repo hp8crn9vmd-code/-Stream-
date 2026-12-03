@@ -98,7 +98,7 @@
     <string name="dev_open_failed">Impossible d\'ouvrir : %1$s</string>
 
     <string name="dev_clear_title">Effacer le journal ?</string>
-    <string name="dev_clear_message">Les lignes à l\'écran seront effacées et les anciens fichiers headswap-*.log seront supprimés. Le fichier actuel est conservé.</string>
+    <string name="dev_clear_message">Les lignes à l\'écran seront effacées et les anciens fichiers stream-*.log seront supprimés. Le fichier actuel est conservé.</string>
     <string name="dev_clear_confirm">Effacer</string>
     <string name="dev_clear_cancel">Annuler</string>
     <plurals name="dev_deleted_old_files">

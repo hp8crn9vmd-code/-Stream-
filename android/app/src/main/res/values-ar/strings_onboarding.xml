@@ -27,17 +27,17 @@
         <item>اضغط ⋮ أعلى اليسار</item>
         <item>اختر «بدء تشغيل خادم الوحدة الرئيسية»</item>
     </string-array>
-    <string name="step_autostart_hint">يكفي تشغيله مرة واحدة: يستمر خادم شاشة السيارة بالعمل في الخلفية ولا يوقفه Headswap. إذا أغلقه Android من تلقاء نفسه، فشغّله مرة أخرى من إعدادات Android Auto. لم يعد هناك تشغيل تلقائي عبر تسهيل الاستخدام، لذا يجب تشغيل خادم شاشة السيارة يدويًا.</string>
+    <string name="step_autostart_hint">يكفي تشغيله مرة واحدة: يستمر خادم شاشة السيارة بالعمل في الخلفية ولا يوقفه STREAM. إذا أغلقه Android من تلقاء نفسه، فشغّله مرة أخرى من إعدادات Android Auto. لم يعد هناك تشغيل تلقائي عبر تسهيل الاستخدام، لذا يجب تشغيل خادم شاشة السيارة يدويًا.</string>
     <string name="step_autostart_primary">فتح Android Auto</string>
     <string name="step_autostart_short">خادم شاشة السيارة</string>
 
     <string name="step_notif_title">فعّل الإشعارات</string>
     <string-array name="step_notif_list">
         <item>اضغط «سماح» أسفل الشاشة</item>
-        <item>اضغط «سماح» في نافذة Android «هل تسمح لـ Headswap بإرسال إشعارات إليك؟»</item>
+        <item>اضغط «سماح» في نافذة Android «هل تسمح لـ STREAM بإرسال إشعارات إليك؟»</item>
     </string-array>
-    <string name="step_notif_hint">تعرض لوحة الإشعارات سير الاتصال، ولن يُنهي Android تشغيل Headswap أثناء إطفاء الشاشة.</string>
-    <string name="step_notif_hint_launcher">يُدخَل رمز تفعيل Headswap في الإشعار مباشرةً. كما تعرض لوحة الإشعارات سير الاتصال بشاشة السيارة.</string>
+    <string name="step_notif_hint">تعرض لوحة الإشعارات سير الاتصال، ولن يُنهي Android تشغيل STREAM أثناء إطفاء الشاشة.</string>
+    <string name="step_notif_hint_launcher">يُدخَل رمز تفعيل STREAM في الإشعار مباشرةً. كما تعرض لوحة الإشعارات سير الاتصال بشاشة السيارة.</string>
     <string name="step_notif_short">الإشعارات</string>
 
     <!-- Items 3-4 (autostart) are shown on Xiaomi only -->
@@ -46,7 +46,7 @@
         <item>اضغط «إزالة قيد البطارية»</item>
         <item>اختر «بلا قيود»</item>
         <item>ارجع واضغط «التشغيل التلقائي»</item>
-        <item>مرّر إلى Headswap وفعّل المفتاح</item>
+        <item>مرّر إلى STREAM وفعّل المفتاح</item>
     </string-array>
     <string name="step_background_primary">إزالة قيد البطارية</string>
     <string name="step_background_extra">التشغيل التلقائي</string>
@@ -116,9 +116,9 @@
     <string name="step_mode_title">اختر الوضع</string>
     <string name="step_mode_subtitle">ما الذي يُعرض على شاشة السيارة. يمكنك تغييره في الإعدادات في أي وقت.</string>
     <string name="step_mode_aa_body">Android Auto القياسي: الخرائط والموسيقى والمكالمات من Android Auto. يعمل عبر خادم شاشة السيارة الخاص به.</string>
-    <string name="step_mode_own_body">تعرض شاشة السيارة سطح مكتب Headswap أو مشغّل سيارة من الهاتف.</string>
+    <string name="step_mode_own_body">تعرض شاشة السيارة سطح مكتب STREAM أو مشغّل سيارة من الهاتف.</string>
     <string name="step_mode_warn_title">تنبيه</string>
-    <string name="step_mode_warn_body">يتطلب هذا الوضع وضع المطوّر في Android وتفعيل Headswap عبر «تصحيح الأخطاء اللاسلكي».</string>
+    <string name="step_mode_warn_body">يتطلب هذا الوضع وضع المطوّر في Android وتفعيل STREAM عبر «تصحيح الأخطاء اللاسلكي».</string>
     <string name="step_mode_warn_risk">هذه إعدادات محفوفة بالمخاطر. تفعّلها على مسؤوليتك.</string>
     <string name="step_mode_primary">التالي</string>
     <string name="step_mode_short">الوضع</string>
@@ -137,8 +137,8 @@
     <string-array name="step_activate_list">
         <item>اضغط «تفعيل»، ستفتح «خيارات المطوّر» (في Xiaomi: إعدادات إضافية ← خيارات المطوّر)</item>
         <item>فعّل «تصحيح الأخطاء اللاسلكي» واضغط «إقران الجهاز برمز الإقران»</item>
-        <item>اكتب الرمز الظاهر في إشعار Headswap</item>
+        <item>اكتب الرمز الظاهر في إشعار STREAM</item>
     </string-array>
-    <string name="step_activate_hint">يُفقد التفعيل بعد إعادة تشغيل الهاتف. سيطلب منك Headswap تكراره، ويستغرق نصف دقيقة.</string>
-    <string name="step_activate_short">تفعيل Headswap</string>
+    <string name="step_activate_hint">يُفقد التفعيل بعد إعادة تشغيل الهاتف. سيطلب منك STREAM تكراره، ويستغرق نصف دقيقة.</string>
+    <string name="step_activate_short">تفعيل STREAM</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Тема следует системной (DayNight); цвета берутся из values/colors.xml и values-night/colors.xml -->
-    <style name="Theme.Headswap" parent="android:Theme.DeviceDefault.DayNight">
+    <style name="Theme.Stream" parent="android:Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@color/bg</item>
@@ -19,11 +19,11 @@
         <item name="android:textColorSecondary">@color/on2</item>
         <item name="android:textColor">@color/on</item>
         <item name="android:fontFamily">@font/golos</item>
-        <item name="android:alertDialogTheme">@style/Theme.Headswap.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Stream.Dialog</item>
     </style>
 
     <!-- «Средняя» тема: MainActivity форсирует uiMode night (AppTheme.wrap), цвета подменяются на *_mid -->
-    <style name="Theme.Headswap.Medium" parent="Theme.Headswap">
+    <style name="Theme.Stream.Medium" parent="Theme.Stream">
         <item name="android:windowBackground">@color/bg_mid</item>
         <item name="android:colorBackground">@color/bg_mid</item>
         <item name="android:windowLightStatusBar">false</item>
@@ -37,7 +37,7 @@
     </style>
 
     <!-- Домашний экран рабочего стола (виртуальный дисплей ГУ): всегда тёмный, без ActionBar -->
-    <style name="Theme.Headswap.Desktop" parent="android:Theme.DeviceDefault.NoActionBar">
+    <style name="Theme.Stream.Desktop" parent="android:Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">#10151E</item>
         <item name="android:colorBackground">#10151E</item>
         <item name="android:colorAccent">#F2B33D</item>
@@ -49,7 +49,7 @@
     </style>
 
     <!-- Диалог всегда тёмный: акцент и цвет текста свои, иначе из светлой темы приложения протекают тёмные @color/acc и @color/on (заголовок и кнопки сливаются с фоном) -->
-    <style name="Theme.Headswap.Dialog" parent="android:Theme.DeviceDefault.Dialog.Alert">
+    <style name="Theme.Stream.Dialog" parent="android:Theme.DeviceDefault.Dialog.Alert">
         <item name="android:colorAccent">@color/acc_dlg</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:fontFamily">@font/golos</item>

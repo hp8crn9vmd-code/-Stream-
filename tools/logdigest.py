@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Дайджест логов Headswap: сводка на 1-2 экрана вместо сырых мегабайт.
+"""Дайджест логов Stream: сводка на 1-2 экрана вместо сырых мегабайт.
 
 Запуск:  python -X utf8 tools/logdigest.py <zip|папка|файл.log> [--json]
 
-Вход: zip из приложения (device.txt + logs/headswap-*.log или probe-*.log, иногда
+Вход: zip из приложения (device.txt + logs/stream-*.log или probe-*.log, иногда
 logcat-*.txt), папка с логами, снятыми через adb, или отдельный лог. Только stdlib.
 Каждый раздел переживает отсутствие данных и пишет «нет данных».
 """
@@ -465,8 +465,8 @@ def parse_device(text):
                 d["settings"][k.strip()] = v.strip()
             continue
         section = "settings" if line.startswith("Настройки моста") else None
-        if line.startswith("Headswap "):
-            d["version"] = line[len("Headswap "):].strip()
+        if line.startswith("Stream "):
+            d["version"] = line[len("Stream "):].strip()
         elif ":" in line:
             k, v = line.split(":", 1)
             k, v = k.strip(), v.strip()
@@ -520,7 +520,7 @@ def build(dg, device_txt, logcats):
             auth = None
         st = d.get("settings", {})
         return {
-            "headswap": d.get("version"), "time": d.get("time"), "device": d.get("device"),
+            "stream": d.get("version"), "time": d.get("time"), "device": d.get("device"),
             "android": d.get("android"), "sdk": d.get("sdk"),
             "hu": [f"{k} x{v}" for k, v in dg.hu.most_common()] or None,
             "protocol": proto, "auth": auth,
@@ -698,7 +698,7 @@ def render(r):
     e = r.get("env") or {}
     if not err("env"):
         dev = e.get("device") or NO_DATA
-        add(f"  Headswap {e.get('headswap') or '?'}; {dev}, Android {e.get('android') or '?'}"
+        add(f"  Stream {e.get('stream') or '?'}; {dev}, Android {e.get('android') or '?'}"
             + (f" (SDK {e['sdk']})" if e.get("sdk") else "") + (f"; снят {e['time']}" if e.get("time") else ""))
         add(f"  ГУ: {', '.join(e['hu']) if e.get('hu') else NO_DATA}; протокол {e.get('protocol') or NO_DATA};"
             f" авторизация: {e.get('auth') or NO_DATA}")

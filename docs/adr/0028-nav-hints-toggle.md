@@ -3,7 +3,7 @@
 - Статус: принято
 - Дата: 2026-11-05
 - Источники: тикет h800 (beta7: Я.Карты просят Плюс, в beta5 работали без него), разговор с Егором 05.11, макет на холсте
-  «Headswap Desktop — лаунчер 4.0» (страница «h800 · Подсказки на приборке»), `launcher/LauncherSettings.kt`,
+  «Stream Desktop — лаунчер 4.0» (страница «h800 · Подсказки на приборке»), `launcher/LauncherSettings.kt`,
   `NavigatorPick` в `launcher/LauncherLogic.kt`, `EmbedHost.carTargetFor`
 
 ## Контекст

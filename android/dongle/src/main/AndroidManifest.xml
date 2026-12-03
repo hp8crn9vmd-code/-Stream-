@@ -10,7 +10,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Headswap Dongle">
+        android:label="Stream Dongle">
 
         <!-- На 4.1 USB_ACCESSORY_ATTACHED доставляется только активити; она сразу передаёт аксессуар сервису -->
         <activity

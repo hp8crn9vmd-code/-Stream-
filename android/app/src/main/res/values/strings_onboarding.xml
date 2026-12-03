@@ -27,17 +27,17 @@
         <item>Tap ⋮ at the top right</item>
         <item>Choose “Start head unit server”</item>
     </string-array>
-    <string name="step_autostart_hint">You only need to turn it on once: the head unit server keeps running in the background, Headswap does not turn it off. If Android closes it on its own, turn it on again from the Android Auto settings. There is no auto-start through accessibility any more, so the head unit server has to be started by hand.</string>
+    <string name="step_autostart_hint">You only need to turn it on once: the head unit server keeps running in the background, STREAM does not turn it off. If Android closes it on its own, turn it on again from the Android Auto settings. There is no auto-start through accessibility any more, so the head unit server has to be started by hand.</string>
     <string name="step_autostart_primary">Open Android Auto</string>
     <string name="step_autostart_short">Head unit server</string>
 
     <string name="step_notif_title">Turn on notifications</string>
     <string-array name="step_notif_list">
         <item>Tap “Allow” at the bottom of the screen</item>
-        <item>Tap “Allow” in the Android window “Allow Headswap to send you notifications?”</item>
+        <item>Tap “Allow” in the Android window “Allow STREAM to send you notifications?”</item>
     </string-array>
-    <string name="step_notif_hint">The notification shade shows how the connection is going, and Android will not unload Headswap while the screen is off.</string>
-    <string name="step_notif_hint_launcher">The Headswap activation code is entered right in the notification. The notification shade also shows how the connection to the head unit is going.</string>
+    <string name="step_notif_hint">The notification shade shows how the connection is going, and Android will not unload STREAM while the screen is off.</string>
+    <string name="step_notif_hint_launcher">The STREAM activation code is entered right in the notification. The notification shade also shows how the connection to the head unit is going.</string>
     <string name="step_notif_short">Notifications</string>
 
     <!-- Items 3-4 (autostart) are shown on Xiaomi only -->
@@ -46,7 +46,7 @@
         <item>Tap “Remove battery limit”</item>
         <item>Choose “No restrictions”</item>
         <item>Go back and tap “Autostart”</item>
-        <item>Scroll to Headswap and turn the switch on</item>
+        <item>Scroll to STREAM and turn the switch on</item>
     </string-array>
     <string name="step_background_primary">Remove battery limit</string>
     <string name="step_background_extra">Autostart</string>
@@ -116,9 +116,9 @@
     <string name="step_mode_title">Choose a mode</string>
     <string name="step_mode_subtitle">What to show on the head unit. You can change it in Settings at any time.</string>
     <string name="step_mode_aa_body">Standard AA: maps, music and calls from Android Auto. Works through its head-unit server.</string>
-    <string name="step_mode_own_body">The head unit shows the Headswap desktop or a car launcher from the phone.</string>
+    <string name="step_mode_own_body">The head unit shows the STREAM desktop or a car launcher from the phone.</string>
     <string name="step_mode_warn_title">Attention</string>
-    <string name="step_mode_warn_body">This mode needs Android developer mode and Headswap activation through “Wireless debugging”.</string>
+    <string name="step_mode_warn_body">This mode needs Android developer mode and STREAM activation through “Wireless debugging”.</string>
     <string name="step_mode_warn_risk">These are risky settings. You turn them on at your own risk.</string>
     <string name="step_mode_primary">Next</string>
     <string name="step_mode_short">Mode</string>
@@ -137,8 +137,8 @@
     <string-array name="step_activate_list">
         <item>Tap “Activate”, “Developer options” opens (on Xiaomi: Additional settings → Developer options)</item>
         <item>Turn on “Wireless debugging” and tap “Pair device with pairing code”</item>
-        <item>Type the code shown into the Headswap notification</item>
+        <item>Type the code shown into the STREAM notification</item>
     </string-array>
-    <string name="step_activate_hint">Activation is lost after the phone reboots. Headswap will ask you to repeat it, it takes half a minute.</string>
-    <string name="step_activate_short">Headswap activation</string>
+    <string name="step_activate_hint">Activation is lost after the phone reboots. STREAM will ask you to repeat it, it takes half a minute.</string>
+    <string name="step_activate_short">STREAM activation</string>
 </resources>

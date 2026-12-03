@@ -17,7 +17,7 @@ except ImportError:
 
 GOOGLE_VID = 0x18D1
 AOA_PIDS = (0x2D00, 0x2D01)
-STRINGS = ("Baidu", "CarLife", "Headswap bench HU", "1.0.0", "https://yegorkapomidorka.com/headswap", "0000000012345678")
+STRINGS = ("Baidu", "CarLife", "Stream bench HU", "1.0.0", "https://yegorkapomidorka.com/headswap", "0000000012345678")
 CHUNK = 16384
 
 

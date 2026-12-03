@@ -24,8 +24,8 @@
     <string name="home_sub_parked">بقي خادم شاشة السيارة يعمل في الخلفية. في الرحلة القادمة، يكفي توصيل الكابل.</string>
     <string name="home_sub_server_down">أغلق Android خادم شاشة السيارة. شغّله مرة أخرى: Android Auto ← ⋮ ← «بدء تشغيل خادم الوحدة الرئيسية».</string>
     <string name="home_sub_ready">وصّل الهاتف بشاشة السيارة بكابل USB.</string>
-    <string name="home_sub_unknown">تعذّر على Headswap فحص الخادم. في Android Auto ← ⋮: إذا ظهر «إيقاف خادم الوحدة الرئيسية» فهو يعمل، وإذا ظهر «بدء تشغيل خادم الوحدة الرئيسية» فشغّله.</string>
-    <string name="home_sub_checking">ثوانٍ قليلة: يتصل Headswap بـ Android Auto لفترة وجيزة.</string>
+    <string name="home_sub_unknown">تعذّر على STREAM فحص الخادم. في Android Auto ← ⋮: إذا ظهر «إيقاف خادم الوحدة الرئيسية» فهو يعمل، وإذا ظهر «بدء تشغيل خادم الوحدة الرئيسية» فشغّله.</string>
+    <string name="home_sub_checking">ثوانٍ قليلة: يتصل STREAM بـ Android Auto لفترة وجيزة.</string>
     <string name="home_sub_parked_unknown">في الرحلة القادمة: وصّل الكابل. إذا لم يظهر Android Auto، تحقق من خادم شاشة السيارة: Android Auto ← ⋮.</string>
 
     <!-- Home screen: how to start the head unit server (bold = what to tap) -->
@@ -84,12 +84,12 @@
     <string name="mock_menu_help">المساعدة والملاحظات</string>
     <string name="mock_menu_start">بدء تشغيل خادم الوحدة الرئيسية</string>
     <string name="mock_menu_exit">الخروج من وضع المطوّر</string>
-    <string name="mock_notif_now">Headswap · الآن</string>
+    <string name="mock_notif_now">STREAM · الآن</string>
     <string name="mock_bg_activity">توفير البطارية</string>
     <string name="mock_bg_no_limits">بلا قيود</string>
     <string name="mock_bg_no_limits_sub">لن يقيّد توفير البطارية عمل التطبيق في الخلفية</string>
     <string name="mock_bg_autostart">التشغيل التلقائي</string>
-    <string name="mock_mic_question">هل تسمح لتطبيق Headswap بتسجيل الصوت؟</string>
+    <string name="mock_mic_question">هل تسمح لتطبيق STREAM بتسجيل الصوت؟</string>
     <string name="mock_mic_while_using">أثناء استخدام التطبيق</string>
     <string name="mock_mic_once">هذه المرة فقط</string>
     <string name="mock_mic_deny">عدم السماح</string>
@@ -97,7 +97,7 @@
     <string name="mock_bt_connected">متصل</string>
     <string name="mock_loc_use">استخدام الموقع</string>
     <string name="mock_loc_use_sub">يمكن للتطبيقات التي لديها هذا الإذن الوصول إلى موقعك.</string>
-    <string name="mock_usb_question">هل تريد فتح Headswap للتعامل مع ملحق USB؟</string>
+    <string name="mock_usb_question">هل تريد فتح STREAM للتعامل مع ملحق USB؟</string>
     <string name="mock_usb_default">استخدامه افتراضيًا لملحق USB هذا</string>
     <string name="mock_dev_title">خيارات المطوّر</string>
     <string name="mock_dev_wifi">تصحيح الأخطاء اللاسلكي</string>

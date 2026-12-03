@@ -1,4 +1,4 @@
-Headswap activates Headswap Desktop from the phone itself over Android wireless debugging.
+Stream activates Stream Desktop from the phone itself over Android wireless debugging.
 
 The ADB client dependency is Kadb 2.1.5, copyright Flyfish Studio and contributors.
 Project: https://github.com/flyfishxu/Kadb/tree/2.1.5

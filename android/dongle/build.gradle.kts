@@ -4,18 +4,18 @@ plugins {
     id("com.android.application")
 }
 
-// Тот же ключ, что у Headswap (см. app/build.gradle.kts), если он есть на машине
+// Тот же ключ, что у Stream (см. app/build.gradle.kts), если он есть на машине
 val releaseProps = Properties().apply {
-    val f = file("${System.getProperty("user.home")}/.android-keys/headswap-release.properties")
+    val f = file("${System.getProperty("user.home")}/.android-keys/stream-release.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
-    namespace = "com.yegorkapomidorka.headswap.dongle"
+    namespace = "com.hp8crn9vmd.stream.dongle"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.yegorkapomidorka.headswap.dongle"
+        applicationId = "com.hp8crn9vmd.stream.dongle"
         // Стики RK3066 (UG007, MK808) живут на Android 4.1
         minSdk = 16
         targetSdk = 22

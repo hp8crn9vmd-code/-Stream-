@@ -16,13 +16,13 @@ import logdiag  # noqa: E402
 
 RULES = logdiag.load_rules()
 CASES_DIR = os.path.join(HERE, "logdiag_cases")
-LOG_NAME = "headswap-20261012-090000.log"
+LOG_NAME = "stream-20261012-090000.log"
 ACTIONS = {"open_aa", "video", "audio", "battery", "autostart", "app_settings", "wifi", "hotspot",
            "bluetooth", "onboarding", "update", "share_log"}
 
 
 def device(version):
-    return f"""Headswap {version}
+    return f"""Stream {version}
 Время: 2026-10-12 09:00:00 +0300
 Устройство: Google Pixel 8, Android 16 (SDK 36), BP1A
 """
@@ -32,7 +32,7 @@ def run_case(case):
     with open(os.path.join(CASES_DIR, case["log"]), encoding="utf-8") as fh:
         log = fh.read()
     with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, "headswap-20261012-090000.zip")
+        p = os.path.join(d, "stream-20261012-090000.zip")
         with zipfile.ZipFile(p, "w") as z:
             z.writestr("device.txt", device(case["version"]))
             z.writestr("logs/" + LOG_NAME, log)
@@ -84,8 +84,8 @@ class TestEngine(unittest.TestCase):
     def test_update_prefix(self):
         f, hits = run_case({"log": "auth_v2.log", "version": "1.1.6"})
         h = [h for h in hits if h["id"] == "auth_v2_old_version"][0]
-        self.assertTrue(h["advice"].startswith("Обновите Headswap до 1.1.7"))
-        self.assertTrue(h["steps"][0].startswith("Обновите Headswap до 1.1.7"))
+        self.assertTrue(h["advice"].startswith("Обновите Stream до 1.1.7"))
+        self.assertTrue(h["steps"][0].startswith("Обновите Stream до 1.1.7"))
 
     def test_works_not_unrecognized(self):
         f, hits = run_case({"log": "works.log", "version": "2.4.4"})

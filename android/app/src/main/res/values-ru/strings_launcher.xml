@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- launcher/*: лаунчер Headswap Desktop на экране ГУ -->
+    <!-- launcher/*: лаунчер Stream Desktop на экране ГУ -->
     <string name="l_connecting">Подключаем рабочий стол…</string>
     <string name="l_all_apps">Все приложения</string>
     <string name="l_choose_app">Выберите приложение</string>
@@ -146,7 +146,7 @@
     <string name="l_s_wallpaper_sub_glass">Под стеклом на всём столе</string>
     <string name="l_s_wallpaper_sub_solid">Работают только в стиле «Стекло»</string>
     <string name="l_s_wallpaper_none">Без обоев</string>
-    <string name="l_s_wallpaper_headswap">Headswap</string>
+    <string name="l_s_wallpaper_stream">STREAM</string>
     <string name="l_s_wallpaper_mountains">Горы</string>
     <string name="l_s_wallpaper_tree">Ёлка</string>
     <string name="l_s_wallpaper_winter_road">Дорога</string>

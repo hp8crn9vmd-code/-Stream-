@@ -12,7 +12,7 @@
 
 ## Что платформа говорит о разрешении
 
-`pm list permissions`: `ACCESS_LOCAL_NETWORK`, `protectionLevel:dangerous`, группа `NEARBY_DEVICES`. Системный диалог при запросе общий для группы: «Allow Headswap to find, connect to, and determine the relative position of nearby devices?». После «Allow» `granted=true, USER_SET`.
+`pm list permissions`: `ACCESS_LOCAL_NETWORK`, `protectionLevel:dangerous`, группа `NEARBY_DEVICES`. Системный диалог при запросе общий для группы: «Allow Stream to find, connect to, and determine the relative position of nearby devices?». После «Allow» `granted=true, USER_SET`.
 
 ## Результаты
 

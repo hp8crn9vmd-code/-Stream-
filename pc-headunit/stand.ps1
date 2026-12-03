@@ -8,7 +8,7 @@
      from the debug manifest for the build only and the manifest is restored afterwards.
   2. Installs the smoke APK when built or missing.
   3. Sets bridgeMode in shared_prefs/aa.xml (-Mode desktop|aa|keep), activates the bridge from the PC
-     (ManualAccessLauncher with the token from headswap_activation.xml).
+     (ManualAccessLauncher with the token from stream_activation.xml).
   4. adb reverse tcp:7240, starts carlife_hu.py, starts BridgeService with debug_tcp 7240,
      shows the head unit screen in a live window (--view: mouse = touches).
   5. Copies the smoke log next to the emulator log in -Out.
@@ -37,7 +37,7 @@ param(
 # Continue: in Windows PowerShell 5.1 any stderr line of a native command (adb progress) is an error record;
 # failures are checked by exit code below.
 $ErrorActionPreference = 'Continue'
-$Pkg = 'com.yegorkapomidorka.headswap.smoke'
+$Pkg = 'com.hp8crn9vmd.stream.smoke'
 $Here = $PSScriptRoot
 $Android = Join-Path (Split-Path $Here -Parent) 'android'
 $Apk = Join-Path $Android 'app\build\outputs\apk\smoke\app-smoke.apk'
@@ -79,16 +79,16 @@ if ($Build -or -not $installed) {
 
 # 3. prefs + activation
 AdbOk shell am force-stop $Pkg
-$tokenXml = (& adb shell run-as $Pkg cat shared_prefs/headswap_activation.xml 2>$null) -join "`n"
+$tokenXml = (& adb shell run-as $Pkg cat shared_prefs/stream_activation.xml 2>$null) -join "`n"
 if ($tokenXml -notmatch 'name="token">([0-9a-f]+)<') {
     Step 'first start to create the activation token'
-    AdbOk shell am start -n "$Pkg/com.yegorkapomidorka.headswap.MainActivity" | Out-Null
+    AdbOk shell am start -n "$Pkg/com.hp8crn9vmd.stream.MainActivity" | Out-Null
     for ($i = 0; $i -lt 20 -and $tokenXml -notmatch 'name="token">([0-9a-f]+)<'; $i++) {
         Start-Sleep -Milliseconds 500
-        $tokenXml = (& adb shell run-as $Pkg cat shared_prefs/headswap_activation.xml 2>$null) -join "`n"
+        $tokenXml = (& adb shell run-as $Pkg cat shared_prefs/stream_activation.xml 2>$null) -join "`n"
     }
     AdbOk shell am force-stop $Pkg
-    if ($tokenXml -notmatch 'name="token">([0-9a-f]+)<') { throw 'No activation token in headswap_activation.xml' }
+    if ($tokenXml -notmatch 'name="token">([0-9a-f]+)<') { throw 'No activation token in stream_activation.xml' }
 }
 $token = $Matches[1]
 
@@ -111,17 +111,17 @@ if ($PrepareOnly) {
     # connect, otherwise the last player starts and the home screen and the music settings (player order) differ
     Step 'autotest defaults: launcher prefs reset, autoplay=false'
     $xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>`n<map>`n    <boolean name=`"autoplay`" value=`"false`" />`n</map>"
-    $tmp = Join-Path $Out 'headswap_launcher.xml'
+    $tmp = Join-Path $Out 'stream_launcher.xml'
     [IO.File]::WriteAllText($tmp, $xml.Replace("`r", '') + "`n")
     AdbOk push $tmp /data/local/tmp/hs_launcher.xml 2>$null | Out-Null
-    AdbOk shell "run-as $Pkg sh -c 'cat /data/local/tmp/hs_launcher.xml > shared_prefs/headswap_launcher.xml'"
+    AdbOk shell "run-as $Pkg sh -c 'cat /data/local/tmp/hs_launcher.xml > shared_prefs/stream_launcher.xml'"
     AdbOk shell rm /data/local/tmp/hs_launcher.xml
 }
 
 Step 'activation (ManualAccessLauncher)'
 $apkPath = ((& adb shell pm path $Pkg) -replace 'package:', '').Trim()
-$act = & adb shell "CLASSPATH=$apkPath app_process / com.yegorkapomidorka.headswap.dex.ManualAccessLauncher --package $Pkg --token $token$(if ($Audio) { ' --audio' })" 2>&1
-if (($act -join "`n") -notmatch 'HEADSWAP_READY') { $act | Select-Object -Last 10 | Write-Host; throw 'Activation failed' }
+$act = & adb shell "CLASSPATH=$apkPath app_process / com.hp8crn9vmd.stream.dex.ManualAccessLauncher --package $Pkg --token $token$(if ($Audio) { ' --audio' })" 2>&1
+if (($act -join "`n") -notmatch 'STREAM_READY') { $act | Select-Object -Last 10 | Write-Host; throw 'Activation failed' }
 
 # 4. emulator + bridge + view
 AdbOk reverse tcp:7240 tcp:7240 | Out-Null
@@ -134,7 +134,7 @@ if (-not $NoView) { $pyArgs += '--view' }   # live window: mouse = touches, BACK
 $pyArgs += $HuArgs
 $huProc = Start-Process python -ArgumentList $pyArgs -WorkingDirectory $Here -NoNewWindow -PassThru
 Start-Sleep -Seconds 3
-AdbOk shell am start-foreground-service -n "$Pkg/com.yegorkapomidorka.headswap.BridgeService" --ei debug_tcp 7240 | Out-Null
+AdbOk shell am start-foreground-service -n "$Pkg/com.hp8crn9vmd.stream.BridgeService" --ei debug_tcp 7240 | Out-Null
 Step 'bridge started; close the window or wait -Duration to finish'
 $huProc.WaitForExit()
 

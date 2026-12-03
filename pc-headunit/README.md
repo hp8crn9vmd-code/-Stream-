@@ -1,6 +1,6 @@
 # pc-headunit
 
-Минимальный эмулятор головного устройства Android Auto для ПК. Нужен для отладки: подключается к «серверу головного устройства» AA на телефоне (TCP 5277), проходит Version -> TLS -> Auth -> Service Discovery, принимает H.264-видео в `out/video.h264` и пишет весь обмен в консоль и `out/session.log`. Работает без телефона-ГУ и без CarLife, поэтому удобен, чтобы проверить сторону AA отдельно от приложения Headswap.
+Минимальный эмулятор головного устройства Android Auto для ПК. Нужен для отладки: подключается к «серверу головного устройства» AA на телефоне (TCP 5277), проходит Version -> TLS -> Auth -> Service Discovery, принимает H.264-видео в `out/video.h264` и пишет весь обмен в консоль и `out/session.log`. Работает без телефона-ГУ и без CarLife, поэтому удобен, чтобы проверить сторону AA отдельно от приложения Stream.
 
 Протокол описан в [../docs/aa-headunit.md](../docs/aa-headunit.md).
 
@@ -37,7 +37,7 @@ python hu.py --duration 30 --cert jvc
 
 ## Эмулятор ГУ CarLife (`carlife_hu.py`)
 
-Только стандартная библиотека. По умолчанию (`--transport stream`) это TCP-сервер: мост Headswap на телефоне подключается к нему одним соединением через `adb reverse tcp:7240 tcp:7240`, весь обмен идёт с внешним заголовком канала. Лог и видео пишутся в `out/carlife_hu.log` и `out/carlife_video.h264`.
+Только стандартная библиотека. По умолчанию (`--transport stream`) это TCP-сервер: мост Stream на телефоне подключается к нему одним соединением через `adb reverse tcp:7240 tcp:7240`, весь обмен идёт с внешним заголовком канала. Лог и видео пишутся в `out/carlife_hu.log` и `out/carlife_video.h264`.
 
 ```
 adb reverse tcp:7240 tcp:7240
@@ -64,15 +64,15 @@ python carlife_hu.py --duration 120
 adb reverse tcp:7240 tcp:7240
 python carlife_hu.py --view --size 1920x720
 # в другом терминале, пока окно ждёт мост:
-adb shell am start-foreground-service -n com.yegorkapomidorka.headswap.smoke/com.yegorkapomidorka.headswap.BridgeService --ei debug_tcp 7240
+adb shell am start-foreground-service -n com.hp8crn9vmd.stream.smoke/com.hp8crn9vmd.stream.BridgeService --ei debug_tcp 7240
 ```
 
-Пакет smoke (`applicationId` с суффиксом `.smoke`) собирается задачей `assembleSmoke`; в нём включён `debug_tcp`. Имя класса сервиса полное: он лежит в `namespace` `com.yegorkapomidorka.headswap`, а сокращение `.BridgeService` `am` развернёт в пакет `...smoke`. У debug-сборки пакет `com.yegorkapomidorka.headswap`, а `--ei debug_tcp 7240` тот же.
+Пакет smoke (`applicationId` с суффиксом `.smoke`) собирается задачей `assembleSmoke`; в нём включён `debug_tcp`. Имя класса сервиса полное: он лежит в `namespace` `com.hp8crn9vmd.stream`, а сокращение `.BridgeService` `am` развернёт в пакет `...smoke`. У debug-сборки пакет `com.hp8crn9vmd.stream`, а `--ei debug_tcp 7240` тот же.
 
 - `--size WxH` (по умолчанию `1920x720`) — экран ГУ, который эмулятор просит в `VIDEO_ENCODER_INIT`. Мост отвечает своим размером в `INIT_DONE`; в логе обе цифры (`video size from INIT_DONE: 1920x720 (same as asked)`), окно подстраивается под ответ моста.
 - `--view-scale K` — масштаб окна. По умолчанию подбирается под экран ПК (не больше 1.0); координаты кликов пересчитываются обратно в пиксели видео.
 - `--duration` с `--view` по умолчанию без ограничения; закрытие окна и Ctrl+C завершают сессию так же, как истечение времени (итог в логе).
-- Левая кнопка: нажатие = DOWN, перетаскивание = MOVE (не чаще 60 раз в секунду), отпускание = UP. Правая кнопка, Esc, Backspace — хард-кнопка BACK (`TOUCH_CAR_HARD_KEY_CODE`, код 0x0E); средняя кнопка и Home — HOME (0x01; мост транслирует его в Android HOME только в режиме Headswap Desktop).
+- Левая кнопка: нажатие = DOWN, перетаскивание = MOVE (не чаще 60 раз в секунду), отпускание = UP. Правая кнопка, Esc, Backspace — хард-кнопка BACK (`TOUCH_CAR_HARD_KEY_CODE`, код 0x0E); средняя кнопка и Home — HOME (0x01; мост транслирует его в Android HOME только в режиме Stream Desktop).
 - Работает и с `--transport tcp6`.
 
 Конвейер: видео пишется в `out/carlife_video.h264` и параллельно уходит в `ffmpeg` (`-f h264 -i pipe:0 -f rawvideo -pix_fmt rgb24`), кадры показываются через tkinter без Pillow. Сетевой цикл эмулятора окном не блокируется: ffmpeg кормится отдельной нитью, в окно идёт только последний кадр. Задержка картинки около 70 мс. Проверка конвейера без телефона: `python carlife_view.py file.h264 1920x720 0.75`.
@@ -88,7 +88,7 @@ adb forward tcp:9240 tcp:9240
 adb forward tcp:9241 tcp:9241
 adb forward tcp:9242 tcp:9242
 adb forward tcp:9340 tcp:9340
-adb shell am start-foreground-service -n com.yegorkapomidorka.headswap/.BridgeService --ez debug_tcp6 true
+adb shell am start-foreground-service -n com.hp8crn9vmd.stream/.BridgeService --ez debug_tcp6 true
 python carlife_hu.py --transport tcp6 --touch-test
 ```
 
@@ -126,7 +126,7 @@ pause cycles: 20, worst start->idr 910 ms, frames during pause total 0
 1. Включить хотспот на телефоне, подключить ПК к нему.
 2. На телефоне запустить ветку B:
    ```
-   adb shell am start-foreground-service -n com.yegorkapomidorka.headswap/.BridgeService --ez debug_wifi_b true
+   adb shell am start-foreground-service -n com.hp8crn9vmd.stream/.BridgeService --ez debug_wifi_b true
    ```
 3. На ПК:
    ```

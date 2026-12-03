@@ -2,7 +2,7 @@
 
 - Статус: принято
 - Дата: 2026-11-05
-- Источники: разговор с Егором 05.11 (как у DriveDeck), макет на холсте «Headswap Desktop — лаунчер 4.0»,
+- Источники: разговор с Егором 05.11 (как у DriveDeck), макет на холсте «Stream Desktop — лаунчер 4.0»,
   `launcher/HomeScreen.kt`, `launcher/EmbedUi.kt`, `HomeTilesLogic` в `launcher/LauncherLogic.kt`
 
 ## Контекст

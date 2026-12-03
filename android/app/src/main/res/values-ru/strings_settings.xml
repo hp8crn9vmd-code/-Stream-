@@ -11,11 +11,11 @@
     <string name="theme_dark">Тёмная</string>
 
     <string name="set_sound">Звук</string>
-    <string name="set_usb_audio_title">Звук через Headswap</string>
+    <string name="set_usb_audio_title">Звук через STREAM</string>
     <string name="set_usb_audio_sub">В динамики машины по кабелю или Wi-Fi. Выключено — по Bluetooth</string>
     <string name="set_usb_audio_desktop">Для звука на рабочем столе повторите активацию доступа. Пока звук идёт по Bluetooth</string>
     <string name="set_calls_title">Сообщать ГУ о звонках</string>
-    <string name="set_calls_sub">Нужно разрешение «Телефон»: Headswap узнаёт о входящем и сообщает машине, музыка на время звонка глушится</string>
+    <string name="set_calls_sub">Нужно разрешение «Телефон»: STREAM узнаёт о входящем и сообщает машине, музыка на время звонка глушится</string>
 
     <string name="eq_title">Эквалайзер</string>
     <string name="eq_presets">Пресет</string>
@@ -32,8 +32,8 @@
     <string name="eq_hz">%1$s Гц</string>
     <string name="eq_khz">%1$s кГц</string>
     <string name="eq_note">Только музыка: навигационные подсказки и голос не обрабатываются. Работает по кабелю и по Wi-Fi, применяется сразу.</string>
-    <string name="eq_usb_only">Работает только при звуке через Headswap, сейчас звук идёт по Bluetooth</string>
-    <string name="eq_sum_usb_only">Работает только при звуке через Headswap</string>
+    <string name="eq_usb_only">Работает только при звуке через STREAM, сейчас звук идёт по Bluetooth</string>
+    <string name="eq_sum_usb_only">Работает только при звуке через STREAM</string>
     <string name="eq_sum">эквалайзер: %1$s</string>
 
     <string name="set_video">Видео</string>
@@ -108,7 +108,7 @@
     <string name="set_sec_sound">Звук и микрофон</string>
     <string name="apps_warn_banner">Предупреждаю! Смотрите видео только во время стоянки.</string>
     <string name="apps_warn_title">Видео и движение</string>
-    <string name="apps_warn_text">Headswap не блокирует видео в движении. Водитель отвечает за безопасность сам: не смотрите видео за рулём, включайте его только на стоянке.</string>
+    <string name="apps_warn_text">STREAM не блокирует видео в движении. Водитель отвечает за безопасность сам: не смотрите видео за рулём, включайте его только на стоянке.</string>
     <string name="apps_warn_ok">Понятно</string>
     <string name="apps_download">Скачать</string>
     <string name="apps_open">Открыть</string>
@@ -127,7 +127,7 @@
     <string name="set_help">Помощь</string>
     <string name="set_sum_appearance">Язык: %1$s · тема: %2$s</string>
     <string name="set_sum_mic">микрофон: %1$s</string>
-    <string name="set_footer">Headswap %1$s</string>
+    <string name="set_footer">STREAM %1$s</string>
 
     <!-- Video modes (VideoMode) -->
     <string name="video_r800_title">800×480</string>
@@ -244,7 +244,7 @@
     <string name="wl_mode_box">Бокс в USB</string>
     <string name="wl_mode_box_sub">Адаптер в USB-порту машины вместо кабеля</string>
     <string name="wl_cable_title">Кабель главнее</string>
-    <string name="wl_cable_sub">Вставите кабель — Headswap сразу перейдёт на USB</string>
+    <string name="wl_cable_sub">Вставите кабель — STREAM сразу перейдёт на USB</string>
     <string name="wl_setup_title">Настройте один раз</string>
     <string name="wl_p2p_s1">Подключите телефон к Bluetooth машины</string>
     <string name="wl_p2p_s2">Включите Wi-Fi, выключите точку доступа</string>
@@ -332,15 +332,15 @@
     <string name="car_value_keep">Без изменений</string>
     <string name="car_apply">Применить</string>
 
-    <!-- Режим моста: Android Auto / Headswap Desktop (SettingsSection.MODE) -->
+    <!-- Режим моста: Android Auto / Stream Desktop (SettingsSection.MODE) -->
     <string name="bm_title">Режим</string>
     <string name="bm_aa_note">Магнитола показывает Android Auto с телефона.</string>
     <string name="bm_own_launcher">Свой лаунчер</string>
     <string name="bm_launcher_title">Выберите лаунчер</string>
-    <string name="bm_hide_recents_title">Скрыть Headswap из Недавних</string>
+    <string name="bm_hide_recents_title">Скрыть STREAM из Недавних</string>
     <string name="bm_hide_recents_sub">Карточку не смахнуть случайно. Открывать по значку</string>
     <string name="bm_auto_react_title">Восстанавливать активацию</string>
-    <string name="bm_auto_react_sub">Слетела — Headswap активируется сам при открытии, до перезагрузки и без Wi-Fi. Нужна «Отладка по USB»</string>
+    <string name="bm_auto_react_sub">Слетела — STREAM активируется сам при открытии, до перезагрузки и без Wi-Fi. Нужна «Отладка по USB»</string>
     <string name="bm_need_13">Нужен Android 13+</string>
     <string name="bm_sum_state">%1$s · %2$s</string>
     <string name="bm_act_on">Активировано</string>
@@ -371,7 +371,7 @@
     <string name="fl_confirm_sub">CarPlay станет недоступен. Вернуть его можно в любой момент, откатившись на заводскую прошивку.</string>
     <string name="fl_btn_flash">Прошить</string>
     <string name="fl_t_confirm_stock">Вернуть заводскую?</string>
-    <string name="fl_confirm_stock_sub">Бокс снова станет заводским, Headswap через него работать не будет.</string>
+    <string name="fl_confirm_stock_sub">Бокс снова станет заводским, STREAM через него работать не будет.</string>
     <string name="fl_btn_restore">Вернуть</string>
     <string name="fl_t_flashing">Прошиваю</string>
     <string name="fl_flashing_sub">Не отключайте питание бокса</string>

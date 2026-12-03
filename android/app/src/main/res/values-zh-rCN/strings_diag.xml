@@ -33,7 +33,7 @@
     <string name="diag_none_title">未找到原因</string>
     <string name="diag_none_text">日志中没有显示原因。请将日志发送给开发者，我们会进行分析并补充相应提示。</string>
 
-    <string name="diag_old_version">建议更新 Headswap：已经修复了很多问题。</string>
+    <string name="diag_old_version">建议更新 STREAM：已经修复了很多问题。</string>
     <string name="diag_old_update">更新</string>
 
     <string name="diag_act_open_aa">打开 Android Auto</string>
