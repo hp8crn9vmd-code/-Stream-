@@ -73,7 +73,10 @@ jobs:
           grep -q "package: name='com.hp8crn9vmd.stream'" apk-badging.txt
           grep -q "application-label:'STREAM'" apk-badging.txt
           unzip -Z1 "$apk" > "$RUNNER_TEMP/stream-apk-entries.txt"
-          if grep -E '^assets/aa/(hur|jvc)/key\.pem
+          if grep -E '^assets/aa/(hur|jvc)/key\.pem$' "$RUNNER_TEMP/stream-apk-entries.txt"; then
+            echo "Unexpected AA key in debug APK"; exit 1
+          fi
+          mkdir -p apk-output
           cp "$apk" apk-output/stream-debug.apk
           (cd apk-output && sha256sum stream-debug.apk > SHA256SUMS.txt)
           cp apk-badging.txt apk-output/
@@ -100,50 +103,6 @@ jobs:
                   if issue.get('severity') in ('Error','Fatal'):
                       loc=issue.find('location')
                       print('LINT_ERROR',issue.get('id'),loc.get('file') if loc is not None else '',loc.get('line') if loc is not None else '',issue.get('message'))
-          PY
-      - name: Upload debug APK and checksum
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: STREAM-debug-apk
-          path: apk-output/
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Upload test and lint reports
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: STREAM-test-reports
-          path: |
-            work/android/app/build/test-results/testDebugUnitTest/
-            work/android/app/build/reports/lint-results-debug.*
-          if-no-files-found: warn
-          retention-days: 7
- "$RUNNER_TEMP/stream-apk-entries.txt"; then
-            echo "Unexpected AA key in debug APK"; exit 1
-          fi
-          mkdir -p apk-output
-          cp "$apk" apk-output/stream-debug.apk
-          (cd apk-output && sha256sum stream-debug.apk > SHA256SUMS.txt)
-          cp apk-badging.txt apk-output/
-          cat apk-output/SHA256SUMS.txt
-      - name: Summarize unit tests and lint
-        if: always()
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import glob, xml.etree.ElementTree as ET
-          files=glob.glob('work/android/app/build/test-results/testDebugUnitTest/TEST-*.xml')
-          totals={k:0 for k in ('tests','failures','errors','skipped')}
-          for f in files:
-              root=ET.parse(f).getroot()
-              for k in totals: totals[k]+=int(root.get(k,0))
-          print('JUnit XML files:',len(files),'Totals:',totals)
-          files=glob.glob('work/android/app/build/reports/lint-results-debug.xml')
-          for f in files:
-              root=ET.parse(f).getroot()
-              from collections import Counter
-              print('Lint severities:',dict(Counter(x.get('severity') for x in root.findall('issue'))))
           PY
       - name: Upload debug APK and checksum
         if: always()
