@@ -1,0 +1,88 @@
+name: STREAM APK validation
+on:
+  push:
+    branches: [ci/apk-validation-009f1eb]
+    paths: ['.github/workflows/apk-validation.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact STREAM source and prepare Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-checkout https://github.com/hp8crn9vmd-code/-Stream-.git work
+          cd work
+          git checkout --detach 009f1eba51b7be43ecdfb7fcd2a34e1099310556
+          git rev-parse HEAD
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          sdkmanager --install "platforms;android-37"
+          cd android
+          chmod +x gradlew
+          ./gradlew --version
+      - name: Compile debug APK, unit tests and lint
+        working-directory: work/android
+        shell: bash
+        run: ./gradlew --no-daemon --stacktrace --continue :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+      - name: Verify generated APK
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=work/android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          tool=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          test -n "$tool"
+          "$tool" verify --verbose --print-certs "$apk"
+          aapt="$(dirname "$tool")/aapt"
+          "$aapt" dump badging "$apk" | tee apk-badging.txt
+          grep -q "package: name='com.hp8crn9vmd.stream'" apk-badging.txt
+          grep -q "application-label:'STREAM'" apk-badging.txt
+          mkdir -p apk-output
+          cp "$apk" apk-output/stream-debug.apk
+          (cd apk-output && sha256sum stream-debug.apk > SHA256SUMS.txt)
+          cp apk-badging.txt apk-output/
+          cat apk-output/SHA256SUMS.txt
+      - name: Summarize unit tests and lint
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files=glob.glob('work/android/app/build/test-results/testDebugUnitTest/TEST-*.xml')
+          totals={k:0 for k in ('tests','failures','errors','skipped')}
+          for f in files:
+              root=ET.parse(f).getroot()
+              for k in totals: totals[k]+=int(root.get(k,0))
+          print('JUnit XML files:',len(files),'Totals:',totals)
+          files=glob.glob('work/android/app/build/reports/lint-results-debug.xml')
+          for f in files:
+              root=ET.parse(f).getroot()
+              from collections import Counter
+              print('Lint severities:',dict(Counter(x.get('severity') for x in root.findall('issue'))))
+          PY
+      - name: Upload debug APK and checksum
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STREAM-debug-apk
+          path: apk-output/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STREAM-test-reports
+          path: |
+            work/android/app/build/test-results/testDebugUnitTest/
+            work/android/app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 7
