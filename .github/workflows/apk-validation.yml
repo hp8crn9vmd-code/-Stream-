@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           git clone --no-checkout https://github.com/hp8crn9vmd-code/-Stream-.git work
           cd work
-          git checkout --detach 009f1eba51b7be43ecdfb7fcd2a34e1099310556
+          git checkout --detach 5114d5db0f14d7e0892c9ab8ed714b6cc2dec98d
           git rev-parse HEAD
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
@@ -42,6 +42,18 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew --version
+      - name: Generate isolated synthetic JVM test certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/stream-test-tls"
+          for profile in jvc hur; do
+            mkdir -p "$root/aa/$profile"
+            openssl genrsa -traditional -out "$root/aa/$profile/key.pem" 2048
+            openssl req -new -x509 -sha256 -days 2 -key "$root/aa/$profile/key.pem" -out "$root/aa/$profile/cert.pem" -subj "/CN=STREAM isolated JVM test $profile"
+          done
+          echo "STREAM_TEST_TLS_DIR=$root" >> "$GITHUB_ENV"
       - name: Compile debug APK, unit tests and lint
         working-directory: work/android
         shell: bash
@@ -60,6 +72,56 @@ jobs:
           "$aapt" dump badging "$apk" | tee apk-badging.txt
           grep -q "package: name='com.hp8crn9vmd.stream'" apk-badging.txt
           grep -q "application-label:'STREAM'" apk-badging.txt
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/stream-apk-entries.txt"
+          if grep -E '^assets/aa/(hur|jvc)/key\.pem
+          cp "$apk" apk-output/stream-debug.apk
+          (cd apk-output && sha256sum stream-debug.apk > SHA256SUMS.txt)
+          cp apk-badging.txt apk-output/
+          cat apk-output/SHA256SUMS.txt
+      - name: Summarize unit tests and lint
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files=glob.glob('work/android/app/build/test-results/testDebugUnitTest/TEST-*.xml')
+          totals={k:0 for k in ('tests','failures','errors','skipped')}
+          for f in files:
+              root=ET.parse(f).getroot()
+              for k in totals: totals[k]+=int(root.get(k,0))
+          print('JUnit XML files:',len(files),'Totals:',totals)
+          files=glob.glob('work/android/app/build/reports/lint-results-debug.xml')
+          for f in files:
+              root=ET.parse(f).getroot()
+              from collections import Counter
+              print('Lint severities:',dict(Counter(x.get('severity') for x in root.findall('issue'))))
+              print('Lint error categories:',dict(Counter(x.get('id') for x in root.findall('issue') if x.get('severity') in ('Error','Fatal'))))
+              for issue in root.findall('issue'):
+                  if issue.get('severity') in ('Error','Fatal'):
+                      loc=issue.find('location')
+                      print('LINT_ERROR',issue.get('id'),loc.get('file') if loc is not None else '',loc.get('line') if loc is not None else '',issue.get('message'))
+          PY
+      - name: Upload debug APK and checksum
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STREAM-debug-apk
+          path: apk-output/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STREAM-test-reports
+          path: |
+            work/android/app/build/test-results/testDebugUnitTest/
+            work/android/app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 7
+ "$RUNNER_TEMP/stream-apk-entries.txt"; then
+            echo "Unexpected AA key in debug APK"; exit 1
+          fi
           mkdir -p apk-output
           cp "$apk" apk-output/stream-debug.apk
           (cd apk-output && sha256sum stream-debug.apk > SHA256SUMS.txt)
