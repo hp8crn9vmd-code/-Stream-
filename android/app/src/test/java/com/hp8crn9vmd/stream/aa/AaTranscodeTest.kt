@@ -687,8 +687,8 @@ class NoKeepaliveTest {
     @Test
     fun carLifeSessionNoLongerSendsEmptyVideoKeepalive() {
         val f = listOf(
-            File("src/main/java/com/yegorkapomidorka/headswap/CarLifeSession.kt"),
-            File("app/src/main/java/com/yegorkapomidorka/headswap/CarLifeSession.kt"),
+            File("src/main/java/com/hp8crn9vmd/stream/CarLifeSession.kt"),
+            File("app/src/main/java/com/hp8crn9vmd/stream/CarLifeSession.kt"),
         ).first { it.isFile }
         val text = f.readText()
         assertFalse("пустой VIDEO_DATA (keepalive) не должен отправляться", text.contains("Wire.dataInner(Msg.VIDEO_DATA, videoTimeMs(), null)"))

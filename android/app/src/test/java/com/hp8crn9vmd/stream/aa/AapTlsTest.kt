@@ -14,7 +14,10 @@ import java.io.InputStream
  */
 object TestAssets {
     val opener: (String) -> InputStream = { path ->
-        val f = listOf(File("src/main/assets/$path"), File("app/src/main/assets/$path")).firstOrNull { it.isFile }
+        val fixtureRoot = System.getenv("STREAM_TEST_TLS_DIR")
+        val f = if (fixtureRoot != null) File(fixtureRoot, path).also {
+            require(it.isFile) { "Missing isolated TLS fixture: $path" }
+        } else listOf(File("src/main/assets/$path"), File("app/src/main/assets/$path")).firstOrNull { it.isFile }
         Assume.assumeTrue("AA certs missing, see README", f != null)
         FileInputStream(f!!)
     }

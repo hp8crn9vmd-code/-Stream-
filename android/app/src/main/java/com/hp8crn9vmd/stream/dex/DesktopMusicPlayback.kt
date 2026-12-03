@@ -88,6 +88,7 @@ internal object DesktopMusicPlayback {
 
     /** Pauses only the one selected local media session; a pause with a known item is resumed on reconnect. */
     private fun pauseForLinkLoss(app: Context, trigger: String, requireResume: Boolean) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         fun skip(why: String) = AppLog.i("DESKTOP MUSIC: no pause on $trigger ($why)", false)
         if (policy.hasPending) { skip("resume already pending"); return }
         try {
