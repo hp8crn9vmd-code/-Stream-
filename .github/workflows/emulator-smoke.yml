@@ -4,7 +4,7 @@ on:
     branches: [ci/emulator-smoke-0502416]
     paths: ['.github/workflows/emulator-smoke.yml']
 concurrency:
-  group: stream-runtime-smoke-api34
+  group: stream-runtime-smoke-api29
   cancel-in-progress: true
 permissions:
   contents: read
@@ -34,8 +34,19 @@ jobs:
           lines=[f'{severity} {category}: {n}' for (severity,category),n in sorted(counts.items())]
           print('\n'.join(lines))
           pathlib.Path('evidence/lint-inventory.txt').write_text('\n'.join(lines)+'\n')
+          detailed=[]
+          for issue in root.findall('issue'):
+              if issue.get('severity') not in ('Warning','Hint'): continue
+              loc=issue.find('location')
+              path=loc.get('file','') if loc is not None else ''
+              path=path.split('work/android/')[-1]
+              line=loc.get('line','') if loc is not None else ''
+              detailed.append(f"{issue.get('severity')} {issue.get('id')} {path}:{line} {issue.get('message')}")
+          pathlib.Path('evidence/lint-detail.txt').write_text('\n'.join(detailed)+'\n')
+          for item in detailed:
+              if not item.startswith('Warning UseKtx '): print(item)
           PY
-      - name: Start isolated API 34 emulator
+      - name: Start isolated API 29 emulator
         timeout-minutes: 12
         shell: bash
         run: |
@@ -48,7 +59,7 @@ jobs:
           manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
           test -x "$manager"
           echo "SDK=$sdk"; ls -l /dev/kvm || true
-          "$manager" --install "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          "$manager" --install "platform-tools" "emulator" "system-images;android-29;google_apis;x86_64"
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
           "$sdk/emulator/emulator" -accel-check
@@ -74,15 +85,15 @@ jobs:
           unset ANDROID_SDK_HOME
           mkdir -p "$ANDROID_AVD_HOME"
           printf 'ANDROID_USER_HOME=%s\nANDROID_AVD_HOME=%s\nANDROID_EMULATOR_HOME=%s\n' "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME" "$ANDROID_EMULATOR_HOME" >> "$GITHUB_ENV"
-          printf 'no\n' | "$avdmanager" create avd --force --name stream_api34 --package "system-images;android-34;google_apis;x86_64" --path "$ANDROID_AVD_HOME/stream_api34.avd" 2>&1 | tee evidence/avd-create.txt
+          printf 'no\n' | "$avdmanager" create avd --force --name stream_api29 --package "system-images;android-29;google_apis;x86_64" --path "$ANDROID_AVD_HOME/stream_api29.avd" 2>&1 | tee evidence/avd-create.txt
           "$avdmanager" list avd | tee evidence/avd-manager-list.txt
           ls -la "$ANDROID_AVD_HOME"
-          test -s "$ANDROID_AVD_HOME/stream_api34.ini"
-          test -s "$ANDROID_AVD_HOME/stream_api34.avd/config.ini"
+          test -s "$ANDROID_AVD_HOME/stream_api29.ini"
+          test -s "$ANDROID_AVD_HOME/stream_api29.avd/config.ini"
           "$sdk/emulator/emulator" -list-avds | tee evidence/emulator-avds.txt
-          grep -Fx stream_api34 evidence/emulator-avds.txt
+          grep -Fx stream_api29 evidence/emulator-avds.txt
           timeout 30 "$adb" start-server
-          nohup "$sdk/emulator/emulator" -avd stream_api34 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > evidence/emulator.log 2>&1 </dev/null &
+          nohup "$sdk/emulator/emulator" -avd stream_api29 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > evidence/emulator.log 2>&1 </dev/null &
           echo "$!" > evidence/emulator.pid
           export ANDROID_SERIAL=emulator-5554
           echo "ANDROID_SERIAL=$ANDROID_SERIAL" >> "$GITHUB_ENV"
@@ -92,7 +103,8 @@ jobs:
             sleep 2
           done
           test "$(timeout 10 "$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1
-          timeout 10 "$adb" shell getprop ro.build.version.sdk | tee evidence/device-api.txt
+          timeout 10 "$adb" shell getprop ro.build.version.sdk | tr -d '\r' | tee evidence/device-api.txt
+          grep -Fx 29 evidence/device-api.txt
           timeout 10 "$adb" shell input keyevent 82
       - name: Install, launch, background and restart
         timeout-minutes: 5
@@ -152,7 +164,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: STREAM-runtime-evidence-api34
+          name: STREAM-runtime-evidence-api29
           path: evidence/
           if-no-files-found: error
           retention-days: 7
