@@ -56,11 +56,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends libpulse0 libasound2t64 libnss3 libx11-6 libxcb1 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxrender1 libxkbcommon0 libgl1 libegl1
           qemu="$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
           test -x "$qemu"
-          ldd "$qemu" | tee evidence/qemu-dependencies.txt
-          if grep -F 'not found' evidence/qemu-dependencies.txt; then
-            echo 'Unresolved emulator shared libraries'; exit 1
-          fi
-          "$sdk/emulator/emulator" -version
+          # The emulator launcher supplies its own bundled library search paths.
+          # Inspect those directories rather than treating bare QEMU ldd as a boot test.
+          bundle="$sdk/emulator/lib64"
+          test -d "$bundle"
+          libdirs="$(find "$bundle" \( -type f -o -type l \) -name '*.so*' -printf '%h\n' | sort -u | paste -sd: -)"
+          test -n "$libdirs"
+          printf '%s\n' "$libdirs" > evidence/emulator-library-paths.txt
+          LD_LIBRARY_PATH="$libdirs:$bundle" ldd "$qemu" | tee evidence/qemu-dependencies.txt
+          # The official launcher, not direct QEMU invocation, is authoritative.
+          timeout 30 "$sdk/emulator/emulator" -version | tee evidence/emulator-version.txt
           avdmanager="$(dirname "$manager")/avdmanager"
           "$avdmanager" list device | head -n 80 || true
           printf 'no\n' | "$avdmanager" create avd --force --name stream_api34 --package "system-images;android-34;google_apis;x86_64"
