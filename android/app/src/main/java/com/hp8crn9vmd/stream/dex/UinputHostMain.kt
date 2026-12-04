@@ -263,16 +263,16 @@ class UinputHostMain private constructor(private val args: VdmHostPolicy.Args) {
         private const val UI_SET_ABSBIT = 103
         private const val UI_SET_PROPBIT = 110
         private const val INPUT_PROP_DIRECT = 1
-        const val EV_SYN = 0
-        const val EV_KEY = 1
-        const val EV_ABS = 3
-        const val BTN_TOUCH = 0x14a
-        const val ABS_X = 0
-        const val ABS_Y = 1
-        const val ABS_MT_SLOT = 0x2f
-        const val ABS_MT_POSITION_X = 0x35
-        const val ABS_MT_POSITION_Y = 0x36
-        const val ABS_MT_TRACKING_ID = 0x39
+        const val EV_SYN = EvdevCodes.EV_SYN
+        const val EV_KEY = EvdevCodes.EV_KEY
+        const val EV_ABS = EvdevCodes.EV_ABS
+        const val BTN_TOUCH = EvdevCodes.BTN_TOUCH
+        const val ABS_X = EvdevCodes.ABS_X
+        const val ABS_Y = EvdevCodes.ABS_Y
+        const val ABS_MT_SLOT = EvdevCodes.ABS_MT_SLOT
+        const val ABS_MT_POSITION_X = EvdevCodes.ABS_MT_POSITION_X
+        const val ABS_MT_POSITION_Y = EvdevCodes.ABS_MT_POSITION_Y
+        const val ABS_MT_TRACKING_ID = EvdevCodes.ABS_MT_TRACKING_ID
 
         @Keep @JvmStatic fun main(argv: Array<String>) {
             if (!VdmHostPolicy.uinputSdk(Build.VERSION.SDK_INT)) {

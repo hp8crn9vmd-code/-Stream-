@@ -16,13 +16,13 @@ internal class UinputTouchEvents {
         val out = ArrayList<Int>(48)
         fun ev(type: Int, code: Int, value: Int) { out += type; out += code; out += value }
         fun position(i: Int) {
-            ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_SLOT, ids[i])
-            ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_POSITION_X, xs[i].toInt().coerceIn(0, width - 1))
-            ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_POSITION_Y, ys[i].toInt().coerceIn(0, height - 1))
+            ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_SLOT, ids[i])
+            ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_POSITION_X, xs[i].toInt().coerceIn(0, width - 1))
+            ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_POSITION_Y, ys[i].toInt().coerceIn(0, height - 1))
         }
         fun release(slot: Int) {
-            ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_SLOT, slot)
-            ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_TRACKING_ID, -1)
+            ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_SLOT, slot)
+            ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_TRACKING_ID, -1)
         }
         require(ids.all { it in 0 until MAX_SLOTS }) { "id пальца вне слотов" }
         when (actionMasked) {
@@ -30,15 +30,15 @@ internal class UinputTouchEvents {
                 if (actionMasked == MotionEvent.ACTION_DOWN && active.isNotEmpty()) {
                     // Прошлый жест не закрыт (потерян UP): отпустить, иначе Android склеит жесты.
                     active.forEach(::release); active.clear()
-                    ev(UinputHostMain.EV_KEY, UinputHostMain.BTN_TOUCH, 0)
-                    ev(UinputHostMain.EV_SYN, SYN_REPORT, 0)
+                    ev(EvdevCodes.EV_KEY, EvdevCodes.BTN_TOUCH, 0)
+                    ev(EvdevCodes.EV_SYN, SYN_REPORT, 0)
                 }
                 val slot = ids[actionIndex]
-                ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_SLOT, slot)
-                ev(UinputHostMain.EV_ABS, UinputHostMain.ABS_MT_TRACKING_ID, nextTracking)
+                ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_SLOT, slot)
+                ev(EvdevCodes.EV_ABS, EvdevCodes.ABS_MT_TRACKING_ID, nextTracking)
                 nextTracking = nextTracking % 65535 + 1
                 for (i in ids.indices) position(i)
-                if (active.isEmpty()) ev(UinputHostMain.EV_KEY, UinputHostMain.BTN_TOUCH, 1)
+                if (active.isEmpty()) ev(EvdevCodes.EV_KEY, EvdevCodes.BTN_TOUCH, 1)
                 active += slot
             }
             MotionEvent.ACTION_MOVE -> for (i in ids.indices) if (ids[i] in active) position(i)
@@ -48,11 +48,11 @@ internal class UinputTouchEvents {
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 active.forEach(::release); active.clear()
-                ev(UinputHostMain.EV_KEY, UinputHostMain.BTN_TOUCH, 0)
+                ev(EvdevCodes.EV_KEY, EvdevCodes.BTN_TOUCH, 0)
             }
             else -> return IntArray(0)
         }
-        ev(UinputHostMain.EV_SYN, SYN_REPORT, 0)
+        ev(EvdevCodes.EV_SYN, SYN_REPORT, 0)
         return out.toIntArray()
     }
 

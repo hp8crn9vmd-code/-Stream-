@@ -6,13 +6,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UinputTouchEventsTest {
-    private val abs = UinputHostMain.EV_ABS
-    private val slot = UinputHostMain.ABS_MT_SLOT
-    private val track = UinputHostMain.ABS_MT_TRACKING_ID
-    private val px = UinputHostMain.ABS_MT_POSITION_X
-    private val py = UinputHostMain.ABS_MT_POSITION_Y
-    private val key = UinputHostMain.EV_KEY
-    private val btn = UinputHostMain.BTN_TOUCH
+    private val abs = EvdevCodes.EV_ABS
+    private val slot = EvdevCodes.ABS_MT_SLOT
+    private val track = EvdevCodes.ABS_MT_TRACKING_ID
+    private val px = EvdevCodes.ABS_MT_POSITION_X
+    private val py = EvdevCodes.ABS_MT_POSITION_Y
+    private val key = EvdevCodes.EV_KEY
+    private val btn = EvdevCodes.BTN_TOUCH
 
     @Test fun tapIsDownThenUpWithSyn() {
         val c = UinputTouchEvents()
