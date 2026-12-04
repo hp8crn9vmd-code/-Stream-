@@ -1,0 +1,110 @@
+name: STREAM runtime smoke
+on:
+  push:
+    branches: [ci/emulator-smoke-0502416]
+    paths: ['.github/workflows/emulator-smoke.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Retrieve exact previously validated APK and lint report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input reports evidence
+          gh run download 47281876837 --repo hp8crn9vmd-code/-Stream- --name STREAM-debug-apk --dir input
+          gh run download 47281876837 --repo hp8crn9vmd-code/-Stream- --name STREAM-test-reports --dir reports
+          echo '8d480735bc9844dc6fab9f7c1b539dfe6719d6ba42d114fc908ec218cae8a3aa  input/stream-debug.apk' | sha256sum -c -
+          printf '%s\n' '0502416da437250b218dbdcfc2ec6142fca28e15' > evidence/source-commit.txt
+          python3 - <<'PY'
+          import pathlib, collections, xml.etree.ElementTree as ET
+          files=list(pathlib.Path('reports').rglob('lint-results-debug.xml'))
+          assert len(files)==1, files
+          root=ET.parse(files[0]).getroot()
+          counts=collections.Counter((i.get('severity'),i.get('id')) for i in root.findall('issue'))
+          lines=[f'{severity} {category}: {n}' for (severity,category),n in sorted(counts.items())]
+          print('\n'.join(lines))
+          pathlib.Path('evidence/lint-inventory.txt').write_text('\n'.join(lines)+'\n')
+          PY
+      - name: Start isolated API 34 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdk="$ANDROID_HOME"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          "$manager" --install "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          "$sdk/emulator/emulator" -accel-check
+          echo no | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd --force --name stream_api34 --package "system-images;android-34;google_apis;x86_64" --device "pixel_6"
+          nohup "$sdk/emulator/emulator" -avd stream_api34 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > evidence/emulator.log 2>&1 </dev/null &
+          timeout 240 "$sdk/platform-tools/adb" wait-for-device
+          for i in $(seq 1 120); do
+            if [ "$("$sdk/platform-tools/adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then break; fi
+            sleep 2
+          done
+          test "$("$sdk/platform-tools/adb" shell getprop sys.boot_completed | tr -d '\r')" = 1
+          "$sdk/platform-tools/adb" shell getprop ro.build.version.sdk | tee evidence/device-api.txt
+          "$sdk/platform-tools/adb" shell input keyevent 82
+      - name: Install, launch, background and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          adb="$ANDROID_HOME/platform-tools/adb"
+          package=com.hp8crn9vmd.stream
+          activity="$package/.MainActivity"
+          "$adb" shell svc wifi disable
+          "$adb" shell svc data disable
+          "$adb" install input/stream-debug.apk | tee evidence/install.txt
+          grep -Fx Success evidence/install.txt
+          "$adb" shell pm path "$package" | tee evidence/package.txt
+          grep -q '^package:' evidence/package.txt
+          "$adb" logcat -c
+          "$adb" shell am start -W -n "$activity" | tee evidence/launch.txt
+          grep -q 'Status: ok' evidence/launch.txt
+          sleep 10
+          "$adb" shell pidof "$package" | tee evidence/pid-first.txt
+          test -s evidence/pid-first.txt
+          "$adb" shell dumpsys activity activities > evidence/activities-first.txt
+          "$adb" exec-out screencap -p > evidence/first-launch.png
+          "$adb" shell input keyevent 3
+          sleep 3
+          "$adb" shell am start -W -n "$activity" | tee evidence/resume.txt
+          grep -q 'Status: ok' evidence/resume.txt
+          "$adb" shell am force-stop "$package"
+          "$adb" shell am start -W -n "$activity" | tee evidence/restart.txt
+          grep -q 'Status: ok' evidence/restart.txt
+          sleep 10
+          "$adb" shell pidof "$package" | tee evidence/pid-restart.txt
+          test -s evidence/pid-restart.txt
+          "$adb" shell dumpsys activity activities > evidence/activities-restart.txt
+          "$adb" exec-out screencap -p > evidence/restart.png
+          "$adb" logcat -d -b crash > evidence/crash.txt
+          if grep -F "Process: $package," evidence/crash.txt; then exit 1; fi
+          "$adb" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | tee evidence/resumed.txt
+          grep -F "$package/.MainActivity" evidence/resumed.txt
+          echo 'PASS: exact APK installed, launched, resumed and restarted without detected app crash'
+      - name: Collect logs and shut down emulator
+        if: always()
+        shell: bash
+        run: |
+          adb="$ANDROID_HOME/platform-tools/adb"
+          mkdir -p evidence
+          "$adb" logcat -d -t 1500 > evidence/logcat.txt || true
+          "$adb" emu kill || true
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STREAM-runtime-evidence-api34
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 7
