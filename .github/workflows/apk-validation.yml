@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           git clone --no-checkout https://github.com/hp8crn9vmd-code/-Stream-.git work
           cd work
-          git checkout --detach 14ab7fd42f4f84744e99ae2a1ab07bd8a9e9a75b
+          git checkout --detach 0502416da437250b218dbdcfc2ec6142fca28e15
           git rev-parse HEAD
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
